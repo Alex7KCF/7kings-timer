@@ -88,8 +88,6 @@ body.page-timer #timerPage{display:grid}
   color:#fff;
   text-shadow:0 2px 12px rgba(0,0,0,.55);
 }
-.headerbuttons{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
-.headerbuttons button{padding:9px 13px;font-size:13px}
 
 .settings-wrap{
   width:100%;
@@ -775,10 +773,6 @@ input[type="number"]:focus,input[type="search"]:focus{border-color:var(--red)}
   <header class="top-header">
     <div class="brand" id="brandSettings">
       <div class="brandtext">7 KINGS CROSSFIT</div>
-    </div>
-    <div class="headerbuttons">
-      <button id="logoBtn" type="button">Carica logo</button>
-      <input id="logoFile" type="file" accept="image/*" hidden>
     </div>
   </header>
 
@@ -1909,17 +1903,6 @@ function applyLogo(dataUrl){
     }
   });
 }
-$('logoBtn').onclick = () => $('logoFile').click();
-$('logoFile').onchange = e => {
-  const f = e.target.files[0];
-  if(!f) return;
-  const reader = new FileReader();
-  reader.onload = () => {
-    applyLogo(reader.result);
-    try{ localStorage.setItem('7k-logo', reader.result); }catch(err){}
-  };
-  reader.readAsDataURL(f);
-};
 try{
   const savedLogo = localStorage.getItem('7k-logo');
   if(savedLogo) applyLogo(savedLogo);

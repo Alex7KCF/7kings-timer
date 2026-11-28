@@ -102,6 +102,98 @@ body.page-timer #timerPage{display:grid}
   gap:18px;
 }
 
+/* Banner apertura menu Benchmark & Hero WOD */
+.wod-launcher{
+  width:100%;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:14px;
+  padding:16px 20px;
+  border-radius:16px;
+  background:linear-gradient(135deg,rgba(227,35,43,.16) 0%,#14161a 65%);
+  border:1px solid rgba(227,35,43,.55);
+  text-align:left;
+}
+.wod-launcher:hover{
+  background:linear-gradient(135deg,rgba(227,35,43,.24) 0%,#181b21 65%);
+  border-color:var(--red);
+}
+.wod-launcher-left{display:flex;flex-direction:column;gap:4px}
+.wod-launcher-title{
+  font-size:clamp(15px,2vw,18px);
+  font-weight:900;
+  letter-spacing:1.4px;
+  text-transform:uppercase;
+  color:#fff;
+  display:flex;
+  align-items:center;
+  gap:8px;
+  flex-wrap:wrap;
+}
+.wod-count-pill{
+  font-size:11px;
+  font-weight:800;
+  letter-spacing:1px;
+  background:var(--red);
+  color:#fff;
+  padding:3px 8px;
+  border-radius:999px;
+}
+.wod-launcher-sub{
+  font-size:13px;
+  font-weight:600;
+  color:var(--muted);
+}
+.wod-launcher-arrow{
+  font-size:20px;
+  font-weight:900;
+  color:var(--red);
+  flex-shrink:0;
+}
+
+/* Card WOD selezionato */
+.active-wod-card{
+  display:none;
+  background:#111419;
+  border:1px solid var(--red);
+  border-radius:14px;
+  padding:14px 16px;
+  flex-direction:column;
+  gap:8px;
+}
+.active-wod-card.visible{display:flex}
+.active-wod-head{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  flex-wrap:wrap;
+}
+.active-wod-titlewrap{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.active-wod-name{font-size:17px;font-weight:900;letter-spacing:1px;text-transform:uppercase;color:#fff}
+.wod-cat-badge{
+  font-size:10px;
+  font-weight:800;
+  letter-spacing:1px;
+  text-transform:uppercase;
+  padding:3px 8px;
+  border-radius:999px;
+  border:1px solid #3c404b;
+  background:#1c1f26;
+  color:#d9dce2;
+}
+.wod-cat-badge.hero{border-color:rgba(227,35,43,.6);background:rgba(227,35,43,.16);color:#ffb3b6}
+.wod-cat-badge.benchmark{border-color:rgba(46,204,113,.5);background:rgba(46,204,113,.14);color:#9bf0be}
+.active-wod-actions{display:flex;gap:8px}
+.active-wod-actions button{padding:6px 10px;font-size:12px}
+.active-wod-desc{
+  font-size:13px;
+  line-height:1.45;
+  color:#d0d4dc;
+  white-space:pre-line;
+}
+
 .section-card{
   background:var(--panel);
   border:1px solid var(--border);
@@ -168,7 +260,7 @@ label{
 .field-group{margin-bottom:14px}
 .field-group:last-child{margin-bottom:0}
 .row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-input[type="number"]{
+input[type="number"],input[type="search"]{
   width:100%;
   background:#090a0c;
   border:1px solid #383b42;
@@ -179,7 +271,8 @@ input[type="number"]{
   font-weight:800;
   outline:none;
 }
-input[type="number"]:focus{border-color:var(--red)}
+input[type="search"]{font-size:15px;font-weight:600}
+input[type="number"]:focus,input[type="search"]:focus{border-color:var(--red)}
 
 .presets{
   display:flex;
@@ -286,6 +379,13 @@ input[type="number"]:focus{border-color:var(--red)}
   white-space:nowrap;
 }
 .topbar-btn.muted{color:var(--muted);border-color:#2c3038}
+.topbar-btn.wod-pill-btn{
+  display:none;
+  background:rgba(227,35,43,.2);
+  border-color:var(--red);
+  color:#fff;
+}
+.topbar-btn.wod-pill-btn.visible{display:inline-flex;align-items:center;gap:6px}
 
 .timerpanel{
   display:grid;
@@ -438,16 +538,18 @@ input[type="number"]:focus{border-color:var(--red)}
   border-radius:12px;
 }
 
-/* Modale di conferma uscita */
+/* =========================================================
+   MODALI (CONFERMA USCITA + CATALOGO WOD + INFO WOD)
+   ========================================================= */
 .modal-backdrop{
   position:fixed;
   inset:0;
-  background:rgba(0,0,0,.72);
-  backdrop-filter:blur(4px);
+  background:rgba(0,0,0,.78);
+  backdrop-filter:blur(5px);
   display:none;
   align-items:center;
   justify-content:center;
-  padding:20px;
+  padding:16px;
   z-index:50;
 }
 .modal-backdrop.open{display:flex}
@@ -466,6 +568,170 @@ input[type="number"]:focus{border-color:var(--red)}
 .modal-actions{display:flex;gap:10px;justify-content:center}
 .modal-actions button{flex:1;padding:12px}
 
+/* Modale Catalogo Benchmark & Hero WOD */
+.wod-modal-box{
+  width:100%;
+  max-width:780px;
+  height:min(88dvh,760px);
+  background:var(--panel);
+  border:1px solid #353944;
+  border-radius:18px;
+  display:flex;
+  flex-direction:column;
+  overflow:hidden;
+  box-shadow:0 24px 60px rgba(0,0,0,.75);
+}
+.wod-modal-header{
+  padding:16px 18px 12px;
+  border-bottom:1px solid var(--border);
+  background:#101216;
+  display:flex;
+  flex-direction:column;
+  gap:12px;
+}
+.wod-modal-top{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+}
+.wod-modal-top h3{
+  margin:0;
+  font-size:17px;
+  font-weight:900;
+  letter-spacing:1.4px;
+  text-transform:uppercase;
+  color:#fff;
+}
+.close-x{
+  padding:7px 12px;
+  font-size:15px;
+  line-height:1;
+  background:#22252c;
+}
+.wod-tabs{
+  display:flex;
+  gap:8px;
+  flex-wrap:wrap;
+}
+.wod-tabs button{
+  padding:8px 14px;
+  font-size:12px;
+  letter-spacing:.8px;
+  text-transform:uppercase;
+  border-radius:999px;
+  background:#1a1d24;
+}
+.wod-tabs button.active{
+  background:var(--red);
+  border-color:var(--red);
+  color:#fff;
+}
+.wod-list{
+  flex:1;
+  overflow-y:auto;
+  padding:14px 16px 20px;
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(300px,1fr));
+  gap:10px;
+  align-content:start;
+}
+.wod-item{
+  display:flex;
+  flex-direction:column;
+  align-items:flex-start;
+  gap:8px;
+  padding:14px;
+  border-radius:12px;
+  background:#0d0f13;
+  border:1px solid #2b2f38;
+  text-align:left;
+  width:100%;
+}
+.wod-item:hover{
+  border-color:var(--red);
+  background:#14171e;
+}
+.wod-item.selected{
+  border-color:var(--red);
+  background:rgba(227,35,43,.12);
+}
+.wod-item-head{
+  width:100%;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:8px;
+}
+.wod-item-name{
+  font-size:16px;
+  font-weight:900;
+  letter-spacing:.8px;
+  text-transform:uppercase;
+  color:#fff;
+}
+.wod-item-meta{
+  display:flex;
+  align-items:center;
+  gap:6px;
+  flex-wrap:wrap;
+}
+.wod-timer-tag{
+  font-size:11px;
+  font-weight:800;
+  letter-spacing:.7px;
+  text-transform:uppercase;
+  color:#fff;
+  background:#232730;
+  border:1px solid #3c414f;
+  padding:3px 8px;
+  border-radius:6px;
+}
+.wod-item-desc{
+  font-size:12.5px;
+  line-height:1.42;
+  color:#c2c6cf;
+  white-space:pre-line;
+  font-weight:400;
+}
+.wod-empty{
+  grid-column:1 / -1;
+  text-align:center;
+  color:var(--muted);
+  padding:36px 12px;
+  font-size:14px;
+}
+
+/* Modale Info WOD durante allenamento */
+.wod-info-box{
+  width:100%;
+  max-width:480px;
+  background:var(--panel);
+  border:1px solid var(--red);
+  border-radius:16px;
+  padding:20px;
+  text-align:left;
+  box-shadow:0 20px 50px rgba(0,0,0,.7);
+}
+.wod-info-box h3{
+  margin:0 0 6px;
+  font-size:20px;
+  font-weight:900;
+  letter-spacing:1px;
+  text-transform:uppercase;
+}
+.wod-info-box .wod-info-desc{
+  margin:14px 0 18px;
+  font-size:15px;
+  line-height:1.55;
+  color:#e4e7ed;
+  white-space:pre-line;
+  background:#0c0e12;
+  border:1px solid #282c35;
+  border-radius:10px;
+  padding:14px;
+}
+
 /* ===== ADATTAMENTI MOBILE ===== */
 @media (max-width:640px){
   .brandtext{font-size:17px;letter-spacing:1.4px}
@@ -474,7 +740,7 @@ input[type="number"]:focus{border-color:var(--red)}
   .launch-bar{position:sticky;bottom:10px;z-index:8;box-shadow:0 10px 30px rgba(0,0,0,.65)}
   .go-timer-btn{width:100%;min-width:0}
   .timer-topbar .brandtext{display:none}
-  .topbar-btn{padding:8px 11px;font-size:12px}
+  .topbar-btn{padding:8px 10px;font-size:12px}
   .countwrap{--d:min(74cqw,42dvh)}
   .countwrap .time{font-size:min(28cqw,34dvh)}
   .phase{font-size:clamp(22px,6.5vw,38px);letter-spacing:3px}
@@ -482,6 +748,8 @@ input[type="number"]:focus{border-color:var(--red)}
   .pbar{width:92%;height:12px}
   .timer-controls{gap:8px;padding:10px 12px 16px}
   .timer-controls button{flex:1;min-width:90px;padding:14px 10px;font-size:15px}
+  .wod-modal-box{height:92dvh}
+  .wod-list{grid-template-columns:1fr}
 }
 
 /* Mobile orizzontale (landscape compatto) */
@@ -515,6 +783,33 @@ input[type="number"]:focus{border-color:var(--red)}
   </header>
 
   <main class="settings-wrap">
+    <!-- Pulsante Menu Benchmark & Hero WOD -->
+    <button type="button" class="wod-launcher" id="openWodMenu">
+      <div class="wod-launcher-left">
+        <span class="wod-launcher-title">
+          BENCHMARK &amp; HERO WOD
+          <span class="wod-count-pill" id="wodCountPill">56 WOD</span>
+        </span>
+        <span class="wod-launcher-sub">Scegli un WOD ufficiale: il timer e i parametri si impostano in automatico</span>
+      </div>
+      <span class="wod-launcher-arrow">›</span>
+    </button>
+
+    <!-- Riepilogo WOD selezionato -->
+    <section class="active-wod-card" id="activeWodCard">
+      <div class="active-wod-head">
+        <div class="active-wod-titlewrap">
+          <span class="active-wod-name" id="activeWodName"></span>
+          <span class="wod-cat-badge" id="activeWodBadge"></span>
+        </div>
+        <div class="active-wod-actions">
+          <button type="button" id="changeWodBtn">Cambia</button>
+          <button type="button" id="clearWodBtn">✕ Rimuovi</button>
+        </div>
+      </div>
+      <div class="active-wod-desc" id="activeWodDesc"></div>
+    </section>
+
     <section class="section-card">
       <h2 class="section-title">1. Scegli la modalità</h2>
       <div class="mode-grid" id="modeGrid">
@@ -566,6 +861,7 @@ input[type="number"]:focus{border-color:var(--red)}
       <div class="brandtext">7 KINGS CROSSFIT</div>
     </div>
     <div class="topbar-actions">
+      <button type="button" class="topbar-btn wod-pill-btn" id="timerWodBtn" title="Mostra dettagli WOD">WOD</button>
       <button type="button" class="topbar-btn" id="soundBtn" title="Attiva/Disattiva audio">AUDIO ON</button>
       <button type="button" class="topbar-btn" id="fsBtn" title="Schermo intero / Modalità TV">SCHERMO INTERO</button>
     </div>
@@ -593,6 +889,38 @@ input[type="number"]:focus{border-color:var(--red)}
   </footer>
 </div>
 
+<!-- Modale Catalogo Benchmark & Hero WOD -->
+<div class="modal-backdrop" id="wodModal" role="dialog" aria-modal="true" aria-labelledby="wodModalTitle">
+  <div class="wod-modal-box">
+    <div class="wod-modal-header">
+      <div class="wod-modal-top">
+        <h3 id="wodModalTitle">Benchmark &amp; Hero WOD</h3>
+        <button type="button" class="close-x" id="closeWodModal" aria-label="Chiudi">✕</button>
+      </div>
+      <input type="search" id="wodSearch" placeholder="Cerca WOD o movimento (es. Murph, Fran, thruster, run...)" autocomplete="off">
+      <div class="wod-tabs" id="wodTabs">
+        <button type="button" class="active" data-cat="all">Tutti</button>
+        <button type="button" data-cat="benchmark">Benchmark</button>
+        <button type="button" data-cat="hero">Hero WOD</button>
+      </div>
+    </div>
+    <div class="wod-list" id="wodList"></div>
+  </div>
+</div>
+
+<!-- Modale Info WOD durante il timer -->
+<div class="modal-backdrop" id="wodInfoModal" role="dialog" aria-modal="true" aria-labelledby="wodInfoTitle">
+  <div class="wod-info-box">
+    <div class="wod-modal-top">
+      <h3 id="wodInfoTitle">WOD</h3>
+      <button type="button" class="close-x" id="closeWodInfo" aria-label="Chiudi">✕</button>
+    </div>
+    <div style="margin-top:6px;display:flex;gap:8px;flex-wrap:wrap" id="wodInfoMeta"></div>
+    <div class="wod-info-desc" id="wodInfoDesc"></div>
+    <button type="button" class="primary" id="closeWodInfoBtn" style="width:100%;padding:12px">TORNA AL TIMER</button>
+  </div>
+</div>
+
 <!-- Modale conferma uscita -->
 <div class="modal-backdrop" id="confirmModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
   <div class="modal-box">
@@ -607,6 +935,239 @@ input[type="number"]:focus{border-color:var(--red)}
 
 <script>
 const $ = id => document.getElementById(id);
+
+/* =========================================================
+   DATABASE BENCHMARK & HERO WOD CROSSFIT
+   ========================================================= */
+const WODS = [
+  /* ---------- BENCHMARK (THE GIRLS & CLASSICI) ---------- */
+  {
+    id:'fran', name:'Fran', category:'benchmark', mode:'fortime', params:{cap:0}, timerLabel:'FOR TIME',
+    desc:'21-15-9 reps:\n• Thrusters (43/30 kg)\n• Pull-ups'
+  },
+  {
+    id:'cindy', name:'Cindy', category:'benchmark', mode:'amrap', params:{duration:20}, timerLabel:"AMRAP 20'",
+    desc:'AMRAP 20 minuti:\n• 5 Pull-ups\n• 10 Push-ups\n• 15 Air Squats'
+  },
+  {
+    id:'mary', name:'Mary', category:'benchmark', mode:'amrap', params:{duration:20}, timerLabel:"AMRAP 20'",
+    desc:'AMRAP 20 minuti:\n• 5 Handstand Push-ups\n• 10 Alternating Pistols\n• 15 Pull-ups'
+  },
+  {
+    id:'chelsea', name:'Chelsea', category:'benchmark', mode:'emom', params:{duration:30, every:60}, timerLabel:"EMOM 30'",
+    desc:'EMOM 30 minuti:\n• 5 Pull-ups\n• 10 Push-ups\n• 15 Air Squats'
+  },
+  {
+    id:'grace', name:'Grace', category:'benchmark', mode:'fortime', params:{cap:0}, timerLabel:'FOR TIME',
+    desc:'30 Clean & Jerks (61/43 kg)'
+  },
+  {
+    id:'isabel', name:'Isabel', category:'benchmark', mode:'fortime', params:{cap:0}, timerLabel:'FOR TIME',
+    desc:'30 Snatches (61/43 kg)'
+  },
+  {
+    id:'diane', name:'Diane', category:'benchmark', mode:'fortime', params:{cap:0}, timerLabel:'FOR TIME',
+    desc:'21-15-9 reps:\n• Deadlifts (102/70 kg)\n• Handstand Push-ups'
+  },
+  {
+    id:'elizabeth', name:'Elizabeth', category:'benchmark', mode:'fortime', params:{cap:0}, timerLabel:'FOR TIME',
+    desc:'21-15-9 reps:\n• Squat Cleans (61/43 kg)\n• Ring Dips'
+  },
+  {
+    id:'helen', name:'Helen', category:'benchmark', mode:'fortime', params:{cap:0}, timerLabel:'FOR TIME',
+    desc:'3 round:\n• 400m Run\n• 21 Kettlebell Swings (24/16 kg)\n• 12 Pull-ups'
+  },
+  {
+    id:'karen', name:'Karen', category:'benchmark', mode:'fortime', params:{cap:0}, timerLabel:'FOR TIME',
+    desc:'150 Wall Ball Shots (9/6 kg)'
+  },
+  {
+    id:'annie', name:'Annie', category:'benchmark', mode:'fortime', params:{cap:0}, timerLabel:'FOR TIME',
+    desc:'50-40-30-20-10 reps:\n• Double-Unders\n• Sit-ups'
+  },
+  {
+    id:'angie', name:'Angie', category:'benchmark', mode:'fortime', params:{cap:0}, timerLabel:'FOR TIME',
+    desc:'Completa in sequenza:\n• 100 Pull-ups · 100 Push-ups\n• 100 Sit-ups · 100 Air Squats'
+  },
+  {
+    id:'barbara', name:'Barbara', category:'benchmark', mode:'fortime', params:{cap:0}, timerLabel:'FOR TIME',
+    desc:'5 round (3 min rest tra i round):\n• 20 Pull-ups · 30 Push-ups\n• 40 Sit-ups · 50 Air Squats'
+  },
+  {
+    id:'jackie', name:'Jackie', category:'benchmark', mode:'fortime', params:{cap:0}, timerLabel:'FOR TIME',
+    desc:'• 1000m Row\n• 50 Thrusters (20/15 kg)\n• 30 Pull-ups'
+  },
+  {
+    id:'nancy', name:'Nancy', category:'benchmark', mode:'fortime', params:{cap:0}, timerLabel:'FOR TIME',
+    desc:'5 round:\n• 400m Run\n• 15 Overhead Squats (43/30 kg)'
+  },
+  {
+    id:'kelly', name:'Kelly', category:'benchmark', mode:'fortime', params:{cap:0}, timerLabel:'FOR TIME',
+    desc:'5 round:\n• 400m Run\n• 30 Box Jumps (60/50 cm)\n• 30 Wall Ball Shots (9/6 kg)'
+  },
+  {
+    id:'eva', name:'Eva', category:'benchmark', mode:'fortime', params:{cap:0}, timerLabel:'FOR TIME',
+    desc:'5 round:\n• 800m Run\n• 30 KB Swings (32/24 kg)\n• 30 Pull-ups'
+  },
+  {
+    id:'linda', name:'Linda (3 Bars of Death)', category:'benchmark', mode:'fortime', params:{cap:0}, timerLabel:'FOR TIME',
+    desc:'10-9-8-7-6-5-4-3-2-1 reps:\n• Deadlift (1.5×BW) · Bench Press (BW)\n• Clean (0.75×BW)'
+  },
+  {
+    id:'amanda', name:'Amanda', category:'benchmark', mode:'fortime', params:{cap:0}, timerLabel:'FOR TIME',
+    desc:'9-7-5 reps:\n• Ring Muscle-ups\n• Squat Snatches (61/43 kg)'
+  },
+  {
+    id:'nicole', name:'Nicole', category:'benchmark', mode:'amrap', params:{duration:20}, timerLabel:"AMRAP 20'",
+    desc:'AMRAP 20 minuti:\n• 400m Run\n• Max Unbroken Pull-ups'
+  },
+  {
+    id:'filthy-fifty', name:'Filthy Fifty', category:'benchmark', mode:'fortime', params:{cap:0}, timerLabel:'FOR TIME',
+    desc:'50 reps di ciascuno:\nBox Jumps, Jumping Pull-ups, KB Swings, Walking Lunges, K2E, Push Press, Back Ext, Wall Balls, Burpees, Double-Unders'
+  },
+  {
+    id:'fight-gone-bad', name:'Fight Gone Bad', category:'benchmark', mode:'interval', params:{work:300, rest:60, rounds:3}, timerLabel:"3×(5'/1')",
+    desc:'3 round da 5 min (1 min per stazione) + 1 min rest:\nWall Balls, SDHP, Box Jumps, Push Press, Row (cal)'
+  },
+  {
+    id:'tabata-something-else', name:'Tabata Something Else', category:'benchmark', mode:'tabata', params:{rounds:32}, timerLabel:'TABATA 32R',
+    desc:'32 intervalli (20s ON / 10s OFF) senza pause:\n8 Pull-ups · 8 Push-ups · 8 Sit-ups · 8 Air Squats'
+  },
+  {
+    id:'baseline', name:'CrossFit Baseline', category:'benchmark', mode:'fortime', params:{cap:0}, timerLabel:'FOR TIME',
+    desc:'• 500m Row · 40 Air Squats\n• 30 Sit-ups · 20 Push-ups · 10 Pull-ups'
+  },
+  {
+    id:'open-12-1', name:'Open 12.1', category:'benchmark', mode:'amrap', params:{duration:7}, timerLabel:"AMRAP 7'",
+    desc:'AMRAP 7 minuti:\n• Max Burpees (target 15 cm sopra reach)'
+  },
+  {
+    id:'open-14-1', name:'Open 14.1 (11.1)', category:'benchmark', mode:'amrap', params:{duration:10}, timerLabel:"AMRAP 10'",
+    desc:'AMRAP 10 minuti:\n• 30 Double-Unders\n• 15 Power Snatches (34/25 kg)'
+  },
+
+  /* ---------- HERO WOD ---------- */
+  {
+    id:'murph', name:'Murph', category:'hero', mode:'fortime', params:{cap:0}, timerLabel:'FOR TIME',
+    desc:'Con giubbotto zavorrato (9/6 kg):\n• 1 Mile Run (1600m)\n• 100 Pull-ups · 200 Push-ups · 300 Air Squats\n• 1 Mile Run (1600m)'
+  },
+  {
+    id:'dt', name:'DT', category:'hero', mode:'fortime', params:{cap:0}, timerLabel:'FOR TIME',
+    desc:'5 round (70/47.5 kg):\n• 12 Deadlifts\n• 9 Hang Power Cleans\n• 6 Push Jerks'
+  },
+  {
+    id:'the-chief', name:'The Chief', category:'hero', mode:'interval', params:{work:180, rest:60, rounds:5}, timerLabel:"5×(3'/1')",
+    desc:'5 cicli da 3 min AMRAP + 1 min rest:\n• 3 Power Cleans (61/43 kg)\n• 6 Push-ups · 9 Air Squats'
+  },
+  {
+    id:'nate', name:'Nate', category:'hero', mode:'amrap', params:{duration:20}, timerLabel:"AMRAP 20'",
+    desc:'AMRAP 20 minuti:\n• 2 Muscle-ups\n• 4 Handstand Push-ups\n• 8 KB Swings (32/24 kg)'
+  },
+  {
+    id:'jt', name:'JT', category:'hero', mode:'fortime', params:{cap:0}, timerLabel:'FOR TIME',
+    desc:'21-15-9 reps:\n• Handstand Push-ups\n• Ring Dips · Push-ups'
+  },
+  {
+    id:'michael', name:'Michael', category:'hero', mode:'fortime', params:{cap:0}, timerLabel:'FOR TIME',
+    desc:'3 round:\n• 800m Run\n• 50 Back Extensions · 50 Sit-ups'
+  },
+  {
+    id:'randy', name:'Randy', category:'hero', mode:'fortime', params:{cap:0}, timerLabel:'FOR TIME',
+    desc:'75 Power Snatches (34/25 kg)'
+  },
+  {
+    id:'danny', name:'Danny', category:'hero', mode:'amrap', params:{duration:20}, timerLabel:"AMRAP 20'",
+    desc:'AMRAP 20 minuti:\n• 30 Box Jumps (60/50 cm)\n• 20 Push Press (52/35 kg) · 30 Pull-ups'
+  },
+  {
+    id:'kalsu', name:'Kalsu', category:'hero', mode:'emom', params:{duration:30, every:60}, timerLabel:"EMOM 60s",
+    desc:'100 Thrusters (61/43 kg) For Time:\n• All\'inizio di ogni minuto: 5 Burpees (timer EMOM 1 min)'
+  },
+  {
+    id:'badger', name:'Badger', category:'hero', mode:'fortime', params:{cap:0}, timerLabel:'FOR TIME',
+    desc:'3 round:\n• 30 Squat Cleans (43/30 kg)\n• 30 Pull-ups · 800m Run'
+  },
+  {
+    id:'tommy-v', name:'Tommy V', category:'hero', mode:'fortime', params:{cap:0}, timerLabel:'FOR TIME',
+    desc:'• 21 Thrusters (52/35 kg) · 12 Rope Climbs\n• 15 Thrusters · 9 Rope Climbs\n• 9 Thrusters · 6 Rope Climbs'
+  },
+  {
+    id:'josh', name:'Josh', category:'hero', mode:'fortime', params:{cap:0}, timerLabel:'FOR TIME',
+    desc:'• 21 OHS (43/30 kg) · 42 Pull-ups\n• 15 OHS · 30 Pull-ups\n• 9 OHS · 18 Pull-ups'
+  },
+  {
+    id:'jason', name:'Jason', category:'hero', mode:'fortime', params:{cap:0}, timerLabel:'FOR TIME',
+    desc:'• 100 Air Squats · 5 Muscle-ups\n• 75 Squats · 10 MU · 50 Squats · 15 MU\n• 25 Squats · 20 MU'
+  },
+  {
+    id:'daniel', name:'Daniel', category:'hero', mode:'fortime', params:{cap:0}, timerLabel:'FOR TIME',
+    desc:'• 50 Pull-ups · 400m Run · 21 Thrusters (43/30)\n• 800m Run · 21 Thrusters · 400m Run · 50 Pull-ups'
+  },
+  {
+    id:'the-seven', name:'The Seven', category:'hero', mode:'fortime', params:{cap:0}, timerLabel:'FOR TIME',
+    desc:'7 round:\n• 7 HSPU · 7 Thrusters (61/43) · 7 K2E\n• 7 Deadlifts (111/75) · 7 Burpees · 7 KB Swings · 7 Pull-ups'
+  },
+  {
+    id:'chad', name:'Chad 1000X', category:'hero', mode:'fortime', params:{cap:0}, timerLabel:'FOR TIME',
+    desc:'1000 Box Step-ups (50 cm)\nOpzionale zaino 20/16 kg'
+  },
+  {
+    id:'holleyman', name:'Holleyman', category:'hero', mode:'fortime', params:{cap:0}, timerLabel:'FOR TIME',
+    desc:'30 round:\n• 5 Wall Ball Shots (9/6 kg)\n• 3 HSPU · 1 Power Clean (102/70 kg)'
+  },
+  {
+    id:'loredo', name:'Loredo', category:'hero', mode:'fortime', params:{cap:0}, timerLabel:'FOR TIME',
+    desc:'6 round:\n• 24 Air Squats · 24 Push-ups\n• 24 Walking Lunges · 400m Run'
+  },
+  {
+    id:'bert', name:'Bert', category:'hero', mode:'fortime', params:{cap:0}, timerLabel:'FOR TIME',
+    desc:'• 50 Burpees · 400m Run · 100 Push-ups · 400m Run\n• 150 Lunges · 400m Run · 200 Squats · 400m Run\n• 150 Lunges · 400m · 100 Push-ups · 400m · 50 Burpees'
+  },
+  {
+    id:'manion', name:'Manion', category:'hero', mode:'fortime', params:{cap:0}, timerLabel:'FOR TIME',
+    desc:'7 round:\n• 400m Run\n• 29 Back Squats (61/43 kg)'
+  },
+  {
+    id:'roy', name:'Roy', category:'hero', mode:'fortime', params:{cap:0}, timerLabel:'FOR TIME',
+    desc:'5 round:\n• 15 Deadlifts (102/70 kg)\n• 20 Box Jumps (60/50 cm) · 25 Pull-ups'
+  },
+  {
+    id:'ryan', name:'Ryan', category:'hero', mode:'fortime', params:{cap:0}, timerLabel:'FOR TIME',
+    desc:'5 round:\n• 7 Ring Muscle-ups\n• 21 Burpees'
+  },
+  {
+    id:'clovis', name:'Clovis', category:'hero', mode:'fortime', params:{cap:0}, timerLabel:'FOR TIME',
+    desc:'• 10 Mile Run (16 km)\n• 150 Burpee Pull-ups (divisibili a piacere)'
+  },
+  {
+    id:'whitten', name:'Whitten', category:'hero', mode:'fortime', params:{cap:0}, timerLabel:'FOR TIME',
+    desc:'5 round:\n• 22 KB Swings (32/24) · 22 Box Jumps (60/50)\n• 400m Run · 22 Burpees · 22 Wall Balls'
+  },
+  {
+    id:'griff', name:'Griff', category:'hero', mode:'fortime', params:{cap:0}, timerLabel:'FOR TIME',
+    desc:'• 800m Run · 400m Run all\'indietro\n• 800m Run · 400m Run all\'indietro'
+  },
+  {
+    id:'jerry', name:'Jerry', category:'hero', mode:'fortime', params:{cap:0}, timerLabel:'FOR TIME',
+    desc:'• 1 Mile Run (1600m)\n• 2000m Row\n• 1 Mile Run (1600m)'
+  },
+  {
+    id:'mcghee', name:'McGhee', category:'hero', mode:'amrap', params:{duration:30}, timerLabel:"AMRAP 30'",
+    desc:'AMRAP 30 minuti:\n• 5 Deadlifts (125/84 kg)\n• 13 Push-ups · 9 Box Jumps (60/50 cm)'
+  },
+  {
+    id:'rankel', name:'Rankel', category:'hero', mode:'amrap', params:{duration:20}, timerLabel:"AMRAP 20'",
+    desc:'AMRAP 20 minuti:\n• 6 Deadlifts (102/70 kg) · 7 Burpee Pull-ups\n• 10 KB Swings (32/24 kg) · 200m Run'
+  },
+  {
+    id:'hotshots-19', name:'Hotshots 19', category:'hero', mode:'fortime', params:{cap:0}, timerLabel:'FOR TIME',
+    desc:'6 round:\n• 30 Air Squats · 19 Power Cleans (61/43 kg)\n• 7 Strict Pull-ups · 400m Run'
+  },
+  {
+    id:'31-heroes', name:'31 Heroes', category:'hero', mode:'amrap', params:{duration:31}, timerLabel:"AMRAP 31'",
+    desc:'AMRAP 31 minuti (partner o solo):\n• 8 Thrusters (70/47.5 kg) · 6 Rope Climbs\n• 11 Box Jumps (75/60 cm) + 400m Run con sandbag'
+  }
+];
 
 const fields = $('fields');
 const presets = $('presets');
@@ -623,6 +1184,8 @@ ring.style.strokeDasharray = ringCirc;
 ring.style.strokeDashoffset = ringCirc;
 
 let currentMode = 'amrap';
+let selectedWod = null;
+let wodFilterCat = 'all';
 let soundEnabled = true;
 let audioCtx = null;
 let wakeLock = null;
@@ -648,6 +1211,8 @@ let state = {
   lastTick: 0,
   raf: null
 };
+
+$('wodCountPill').textContent = `${WODS.length} WOD`;
 
 function fmt(sec){
   sec = Math.max(0, Math.floor(sec));
@@ -703,6 +1268,132 @@ function releaseAwake(){
 document.addEventListener('visibilitychange', () => {
   if(document.visibilityState === 'visible' && (state.running || state.paused)) keepAwake();
 });
+
+/* ===== CATALOGO BENCHMARK & HERO WOD ===== */
+function renderWodList(){
+  const q = $('wodSearch').value.trim().toLowerCase();
+  const filtered = WODS.filter(w => {
+    const catOk = wodFilterCat === 'all' || w.category === wodFilterCat;
+    if(!catOk) return false;
+    if(!q) return true;
+    return w.name.toLowerCase().includes(q) || w.desc.toLowerCase().includes(q) || w.timerLabel.toLowerCase().includes(q);
+  });
+
+  if(!filtered.length){
+    $('wodList').innerHTML = '<div class="wod-empty">Nessun WOD trovato per questa ricerca.</div>';
+    return;
+  }
+
+  $('wodList').innerHTML = filtered.map(w => {
+    const isSel = selectedWod && selectedWod.id === w.id;
+    const catLabel = w.category === 'hero' ? 'HERO WOD' : 'BENCHMARK';
+    return `<button type="button" class="wod-item ${isSel ? 'selected' : ''}" data-id="${w.id}">
+      <div class="wod-item-head">
+        <span class="wod-item-name">${w.name}</span>
+        <span class="wod-timer-tag">${w.timerLabel}</span>
+      </div>
+      <div class="wod-item-meta">
+        <span class="wod-cat-badge ${w.category}">${catLabel}</span>
+      </div>
+      <div class="wod-item-desc">${w.desc}</div>
+    </button>`;
+  }).join('');
+
+  $('wodList').querySelectorAll('.wod-item').forEach(btn => {
+    btn.onclick = () => {
+      const wod = WODS.find(w => w.id === btn.dataset.id);
+      if(wod) applyWod(wod);
+    };
+  });
+}
+
+function applyWod(wod){
+  selectedWod = wod;
+  currentMode = wod.mode;
+
+  $('modeGrid').querySelectorAll('.mode-card').forEach(c => {
+    c.classList.toggle('active', c.dataset.mode === currentMode);
+  });
+
+  renderFields();
+
+  if(wod.params){
+    Object.entries(wod.params).forEach(([key, val]) => {
+      const el = $(key);
+      if(el) el.value = val;
+    });
+  }
+
+  updateActiveWodUI();
+  updateSummary();
+  closeWodModal();
+}
+
+function clearWod(){
+  selectedWod = null;
+  updateActiveWodUI();
+  updateSummary();
+}
+
+function updateActiveWodUI(){
+  const card = $('activeWodCard');
+  const timerBtn = $('timerWodBtn');
+  if(selectedWod){
+    card.classList.add('visible');
+    $('activeWodName').textContent = selectedWod.name;
+    const badge = $('activeWodBadge');
+    badge.textContent = selectedWod.category === 'hero' ? 'HERO WOD' : 'BENCHMARK';
+    badge.className = 'wod-cat-badge ' + selectedWod.category;
+    $('activeWodDesc').textContent = selectedWod.desc;
+
+    timerBtn.classList.add('visible');
+    timerBtn.textContent = `WOD: ${selectedWod.name.toUpperCase()}`;
+  }else{
+    card.classList.remove('visible');
+    timerBtn.classList.remove('visible');
+  }
+}
+
+function openWodModal(){
+  $('wodModal').classList.add('open');
+  renderWodList();
+  setTimeout(() => $('wodSearch').focus(), 60);
+}
+function closeWodModal(){
+  $('wodModal').classList.remove('open');
+}
+
+function openWodInfoModal(){
+  if(!selectedWod) return;
+  $('wodInfoTitle').textContent = selectedWod.name;
+  const catLabel = selectedWod.category === 'hero' ? 'HERO WOD' : 'BENCHMARK';
+  $('wodInfoMeta').innerHTML = `<span class="wod-cat-badge ${selectedWod.category}">${catLabel}</span><span class="wod-timer-tag">${selectedWod.timerLabel}</span>`;
+  $('wodInfoDesc').textContent = selectedWod.desc;
+  $('wodInfoModal').classList.add('open');
+}
+function closeWodInfoModal(){
+  $('wodInfoModal').classList.remove('open');
+}
+
+$('openWodMenu').onclick = openWodModal;
+$('changeWodBtn').onclick = openWodModal;
+$('clearWodBtn').onclick = clearWod;
+$('closeWodModal').onclick = closeWodModal;
+$('wodModal').onclick = e => { if(e.target === $('wodModal')) closeWodModal(); };
+$('wodSearch').addEventListener('input', renderWodList);
+$('wodTabs').querySelectorAll('button').forEach(btn => {
+  btn.onclick = () => {
+    $('wodTabs').querySelectorAll('button').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    wodFilterCat = btn.dataset.cat;
+    renderWodList();
+  };
+});
+
+$('timerWodBtn').onclick = openWodInfoModal;
+$('closeWodInfo').onclick = closeWodInfoModal;
+$('closeWodInfoBtn').onclick = closeWodInfoModal;
+$('wodInfoModal').onclick = e => { if(e.target === $('wodInfoModal')) closeWodInfoModal(); };
 
 /* ===== RENDER CAMPI IMPOSTAZIONI ===== */
 function renderFields(){
@@ -768,12 +1459,17 @@ function updateSummary(){
   else if(m === 'countdown') text = `COUNTDOWN · ${v('duration') || 1} min`;
   else text = 'CRONOMETRO LIBERO';
 
+  if(selectedWod) text = `${selectedWod.name.toUpperCase()} — ${text}`;
   if(d > 0) text += ` · Start ${d}s`;
   summaryText.textContent = text;
 }
 
 $('modeGrid').querySelectorAll('.mode-card').forEach(card => {
   card.onclick = () => {
+    if(selectedWod && card.dataset.mode !== selectedWod.mode){
+      selectedWod = null;
+      updateActiveWodUI();
+    }
     $('modeGrid').querySelectorAll('.mode-card').forEach(c => c.classList.remove('active'));
     card.classList.add('active');
     currentMode = card.dataset.mode;
@@ -887,7 +1583,8 @@ function display(){
   const m = state.mode;
   let t = state.remaining;
 
-  phaseEl.textContent = state.paused ? 'PAUSED' : state.phase;
+  const basePhase = state.paused ? 'PAUSED' : (state.phase === 'READY' && selectedWod ? selectedWod.name.toUpperCase() : state.phase);
+  phaseEl.textContent = basePhase;
   countwrap.classList.toggle('counting', state.phase === 'STARTING');
 
   panel.className = 'timerpanel ' +
@@ -1106,6 +1803,7 @@ function showTimerPage(){
 
 function showSettingsPage(){
   closeConfirmModal();
+  closeWodInfoModal();
   reset();
   document.body.classList.remove('page-timer');
   document.body.classList.add('page-settings');
@@ -1168,7 +1866,15 @@ document.addEventListener('fullscreenchange', () => {
 
 /* ===== SCORCIATOIE DA TASTIERA (PC) ===== */
 document.addEventListener('keydown', e => {
+  if($('wodModal').classList.contains('open')){
+    if(e.key === 'Escape') closeWodModal();
+    return;
+  }
   if(!isTimerPage()) return;
+  if($('wodInfoModal').classList.contains('open')){
+    if(e.key === 'Escape') closeWodInfoModal();
+    return;
+  }
   if($('confirmModal').classList.contains('open')){
     if(e.key === 'Escape') closeConfirmModal();
     return;

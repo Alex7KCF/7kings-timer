@@ -764,6 +764,693 @@ input[type="number"]:focus,input[type="search"]:focus{border-color:var(--red)}
   .timer-controls{padding:6px 14px 10px;gap:8px}
   .timer-controls button{padding:9px 16px;font-size:14px;min-width:100px}
 }
+
+/* =========================================================
+   MODULO PERFORMANCE (1RM & PERCENTAGE + BARBELL LOAD + MY PR)
+   ========================================================= */
+body.page-performance #performancePage{display:flex}
+
+#performancePage{
+  min-height:100dvh;
+  flex-direction:column;
+  background:radial-gradient(ellipse at top,#171a20 0%,var(--bg) 60%);
+}
+
+.perf-header-btn{
+  background:rgba(227,35,43,.16);
+  border-color:rgba(227,35,43,.65);
+  color:#fff;
+  font-size:13px;
+  font-weight:900;
+  letter-spacing:1.2px;
+  padding:9px 14px;
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+}
+.perf-header-btn:hover{
+  background:var(--red);
+  border-color:var(--red);
+}
+
+.launchers-grid{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:12px;
+}
+@media (max-width:640px){
+  .launchers-grid{grid-template-columns:1fr}
+}
+
+.perf-launcher{
+  width:100%;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:14px;
+  padding:16px 18px;
+  border-radius:16px;
+  background:linear-gradient(135deg,#1b1f27 0%,#14161a 70%);
+  border:1px solid #353a46;
+  text-align:left;
+}
+.perf-launcher:hover{
+  background:linear-gradient(135deg,rgba(227,35,43,.18) 0%,#181b21 70%);
+  border-color:var(--red);
+}
+.perf-badge-pill{
+  font-size:10px;
+  font-weight:900;
+  letter-spacing:1px;
+  background:#262b35;
+  border:1px solid #3f4654;
+  color:#fff;
+  padding:3px 8px;
+  border-radius:999px;
+}
+
+/* Navigazione interna pagina PERFORMANCE */
+.perf-nav-bar{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:10px;
+  background:var(--panel);
+  border:1px solid var(--border);
+  border-radius:14px;
+  padding:6px;
+}
+.perf-nav-btn{
+  padding:13px 14px;
+  border-radius:10px;
+  background:transparent;
+  border:1px solid transparent;
+  color:var(--muted);
+  font-size:14px;
+  font-weight:900;
+  letter-spacing:1px;
+  text-transform:uppercase;
+  text-align:center;
+}
+.perf-nav-btn:hover:not(:disabled){
+  color:#fff;
+  border-color:#343842;
+}
+.perf-nav-btn.active{
+  background:var(--red);
+  border-color:var(--red);
+  color:#fff;
+  box-shadow:0 4px 14px rgba(227,35,43,.28);
+}
+
+.perf-screen{display:none;flex-direction:column;gap:18px}
+.perf-screen.active{display:flex}
+
+/* Sub-tabs (1RM Calculator vs Percentage Calculator) */
+.submode-tabs{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:8px;
+  background:#0d0f13;
+  border:1px solid #2a2e37;
+  border-radius:12px;
+  padding:5px;
+}
+.submode-tab{
+  padding:11px 12px;
+  border-radius:9px;
+  background:transparent;
+  border:1px solid transparent;
+  color:var(--muted);
+  font-size:13px;
+  font-weight:800;
+  letter-spacing:.8px;
+  text-transform:uppercase;
+}
+.submode-tab.active{
+  background:#222630;
+  border-color:var(--red);
+  color:#fff;
+}
+
+.submode-pane{display:none;flex-direction:column;gap:16px}
+.submode-pane.active{display:flex}
+
+select.perf-select, input[type="text"].perf-input, input[type="date"].perf-input{
+  width:100%;
+  background:#090a0c;
+  border:1px solid #383b42;
+  color:#fff;
+  padding:12px 14px;
+  border-radius:10px;
+  font-size:16px;
+  font-weight:700;
+  outline:none;
+}
+select.perf-select:focus, input[type="text"].perf-input:focus, input[type="date"].perf-input:focus{
+  border-color:var(--red);
+}
+
+/* Quick reps chips 1..15 */
+.reps-chips{
+  display:flex;
+  gap:6px;
+  flex-wrap:wrap;
+  margin-top:10px;
+}
+.reps-chips button{
+  min-width:38px;
+  padding:7px 9px;
+  font-size:13px;
+  border-radius:8px;
+  background:#1b1e24;
+  border-color:#343842;
+}
+.reps-chips button.chip-active{
+  background:rgba(227,35,43,.22);
+  border-color:var(--red);
+  color:#fff;
+}
+
+/* Result Hero Box */
+.result-hero{
+  background:linear-gradient(135deg,#191d24 0%,#101216 100%);
+  border:1px solid #343946;
+  border-radius:14px;
+  padding:18px 20px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:16px;
+  flex-wrap:wrap;
+}
+.result-hero-main{display:flex;flex-direction:column;gap:4px}
+.result-hero-label{
+  font-size:11px;
+  font-weight:800;
+  letter-spacing:1.6px;
+  text-transform:uppercase;
+  color:var(--muted);
+}
+.result-hero-value{
+  font-size:clamp(30px,5vw,44px);
+  font-weight:900;
+  font-variant-numeric:tabular-nums;
+  color:#fff;
+  line-height:1.05;
+}
+.result-hero-sub{
+  font-size:12.5px;
+  color:var(--muted);
+  font-weight:600;
+}
+.result-hero-actions{
+  display:flex;
+  gap:10px;
+  flex-wrap:wrap;
+  align-items:center;
+}
+
+/* Warning / Alert Banner */
+.perf-alert{
+  display:none;
+  padding:12px 14px;
+  border-radius:12px;
+  font-size:13px;
+  font-weight:700;
+  line-height:1.45;
+  border:1px solid rgba(241,196,15,.55);
+  background:rgba(241,196,15,.12);
+  color:#fde68a;
+}
+.perf-alert.visible{display:block}
+.perf-alert.danger{
+  border-color:rgba(227,35,43,.65);
+  background:rgba(227,35,43,.14);
+  color:#fecaca;
+}
+
+/* Custom percentage box */
+.custom-pct-box{
+  background:#0e1014;
+  border:1px solid #2b2f38;
+  border-radius:12px;
+  padding:14px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  flex-wrap:wrap;
+}
+.custom-pct-input-wrap{
+  display:flex;
+  align-items:center;
+  gap:8px;
+}
+.custom-pct-input-wrap input{
+  max-width:105px;
+  padding:10px 12px;
+  font-size:17px;
+}
+.custom-pct-res{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  flex-wrap:wrap;
+}
+.custom-pct-kg{
+  font-size:22px;
+  font-weight:900;
+  font-variant-numeric:tabular-nums;
+  color:#fff;
+}
+
+/* Tabella Percentuali */
+.pct-toolbar{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  flex-wrap:wrap;
+  margin-bottom:10px;
+}
+.toggle-110-btn{
+  padding:7px 12px;
+  font-size:12px;
+  border-radius:999px;
+  background:#1b1e24;
+  border-color:#383d48;
+}
+.toggle-110-btn.active{
+  background:rgba(227,35,43,.2);
+  border-color:var(--red);
+  color:#fff;
+}
+
+.pct-table{
+  width:100%;
+  border-collapse:collapse;
+  font-variant-numeric:tabular-nums;
+}
+.pct-table th{
+  text-align:left;
+  font-size:11px;
+  font-weight:800;
+  letter-spacing:1.4px;
+  text-transform:uppercase;
+  color:var(--muted);
+  padding:9px 12px;
+  border-bottom:1px solid #2a2e37;
+}
+.pct-table td{
+  padding:10px 12px;
+  border-bottom:1px solid #1f232b;
+  font-size:15px;
+  font-weight:700;
+}
+.pct-table tr:last-child td{border-bottom:none}
+.pct-table tr.row-highlight{
+  background:rgba(227,35,43,.16);
+}
+.pct-table tr.row-overload td:first-child{
+  color:#fca5a5;
+}
+.pct-mini-btn{
+  padding:5px 10px;
+  font-size:11px;
+  border-radius:7px;
+  background:#222630;
+  border-color:#383d48;
+}
+
+/* Sezione MY PR */
+.pr-summary-grid{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:10px;
+  margin-bottom:14px;
+}
+@media (max-width:560px){
+  .pr-summary-grid{grid-template-columns:1fr}
+}
+.pr-stat-card{
+  background:#0e1014;
+  border:1px solid #2b2f38;
+  border-radius:12px;
+  padding:13px 15px;
+  display:flex;
+  flex-direction:column;
+  gap:4px;
+}
+.pr-stat-label{
+  font-size:11px;
+  font-weight:800;
+  letter-spacing:1.3px;
+  text-transform:uppercase;
+  color:var(--muted);
+}
+.pr-stat-val{
+  font-size:22px;
+  font-weight:900;
+  font-variant-numeric:tabular-nums;
+  color:#fff;
+}
+.pr-stat-meta{
+  font-size:12px;
+  color:var(--muted);
+}
+
+.pr-list{
+  display:flex;
+  flex-direction:column;
+  gap:8px;
+}
+.pr-item{
+  background:#0d0f13;
+  border:1px solid #292d36;
+  border-radius:12px;
+  padding:12px 14px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  flex-wrap:wrap;
+}
+.pr-item-left{
+  display:flex;
+  flex-direction:column;
+  gap:4px;
+}
+.pr-item-top{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  flex-wrap:wrap;
+}
+.pr-item-ex{
+  font-size:15px;
+  font-weight:900;
+  color:#fff;
+}
+.pr-item-kg{
+  font-size:16px;
+  font-weight:900;
+  color:var(--red);
+  font-variant-numeric:tabular-nums;
+}
+.pr-type-badge{
+  font-size:10px;
+  font-weight:800;
+  letter-spacing:.9px;
+  text-transform:uppercase;
+  padding:3px 8px;
+  border-radius:999px;
+}
+.pr-type-badge.real{
+  background:rgba(46,204,113,.16);
+  border:1px solid rgba(46,204,113,.55);
+  color:#86efac;
+}
+.pr-type-badge.estimate{
+  background:rgba(241,196,15,.14);
+  border:1px solid rgba(241,196,15,.5);
+  color:#fde68a;
+}
+.pr-item-date{
+  font-size:12px;
+  color:var(--muted);
+}
+.pr-item-actions{
+  display:flex;
+  gap:6px;
+  flex-wrap:wrap;
+}
+.pr-item-actions button{
+  padding:6px 10px;
+  font-size:12px;
+}
+
+/* =========================================================
+   BARBELL LOAD CALCULATOR & VISUALIZZAZIONE BILANCIERE
+   ========================================================= */
+.context-banner{
+  display:none;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  padding:12px 16px;
+  border-radius:12px;
+  background:rgba(227,35,43,.14);
+  border:1px solid rgba(227,35,43,.55);
+  font-size:13px;
+  font-weight:800;
+  color:#fff;
+}
+.context-banner.visible{display:flex}
+
+.barbell-grid{
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:8px;
+}
+@media (max-width:560px){
+  .barbell-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+.barbell-btn{
+  padding:12px 10px;
+  border-radius:11px;
+  background:#0d0f13;
+  border:1px solid #2c3038;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:3px;
+}
+.barbell-btn .b-kg{font-size:16px;font-weight:900;color:#fff}
+.barbell-btn .b-lbl{font-size:11px;color:var(--muted)}
+.barbell-btn.active{
+  background:rgba(227,35,43,.16);
+  border-color:var(--red);
+  box-shadow:0 0 0 1px var(--red) inset;
+}
+
+.load-kpis{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:10px;
+}
+@media (max-width:560px){
+  .load-kpis{grid-template-columns:1fr}
+}
+.load-kpi{
+  background:#0e1014;
+  border:1px solid #2b2f38;
+  border-radius:12px;
+  padding:14px;
+  text-align:center;
+}
+.load-kpi-lbl{
+  font-size:11px;
+  font-weight:800;
+  letter-spacing:1.3px;
+  text-transform:uppercase;
+  color:var(--muted);
+  margin-bottom:4px;
+}
+.load-kpi-val{
+  font-size:24px;
+  font-weight:900;
+  font-variant-numeric:tabular-nums;
+  color:#fff;
+}
+.load-kpi.accent .load-kpi-val{color:var(--red)}
+
+/* Rappresentazione grafica bilanciere */
+.barbell-visual-box{
+  background:#0b0d10;
+  border:1px solid #262a33;
+  border-radius:14px;
+  padding:18px 10px;
+  overflow-x:auto;
+}
+.barbell-stage{
+  min-width:320px;
+  height:146px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  position:relative;
+  padding:0 8px;
+}
+.bb-sleeve-end{
+  width:10px;
+  height:20px;
+  background:linear-gradient(180deg,#9ca3af,#4b5563);
+  border-radius:3px;
+  flex-shrink:0;
+}
+.bb-sleeve{
+  min-width:22px;
+  height:18px;
+  background:linear-gradient(180deg,#d1d5db 0%,#6b7280 55%,#9ca3af 100%);
+  flex-shrink:0;
+}
+.bb-collar-stop{
+  width:8px;
+  height:30px;
+  background:linear-gradient(180deg,#e5e7eb,#4b5563);
+  border-radius:2px;
+  flex-shrink:0;
+}
+.bb-shaft{
+  flex:1;
+  min-width:96px;
+  max-width:210px;
+  height:12px;
+  background:linear-gradient(180deg,#d1d5db 0%,#6b7280 60%,#9ca3af 100%);
+  position:relative;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+.bb-shaft-label{
+  background:#14161a;
+  border:1px solid #3c414d;
+  color:#fff;
+  font-size:11px;
+  font-weight:900;
+  letter-spacing:.8px;
+  padding:3px 8px;
+  border-radius:999px;
+  white-space:nowrap;
+  z-index:2;
+}
+.bb-plates-side{
+  display:flex;
+  align-items:center;
+  gap:2px;
+  flex-shrink:0;
+}
+.bb-plates-side.left{flex-direction:row-reverse}
+.bb-plates-side.right{flex-direction:row}
+
+.bb-plate{
+  border-radius:4px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-weight:900;
+  font-size:10px;
+  writing-mode:vertical-rl;
+  text-orientation:mixed;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.28), 0 2px 5px rgba(0,0,0,.6);
+  border:1px solid rgba(0,0,0,.45);
+  user-select:none;
+  flex-shrink:0;
+}
+.bb-lock-collar{
+  width:9px;
+  height:28px;
+  background:#374151;
+  border:1px solid #6b7280;
+  border-radius:2px;
+  flex-shrink:0;
+}
+
+.plates-breakdown{
+  margin-top:12px;
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px;
+  justify-content:center;
+}
+.plate-chip{
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  background:#161920;
+  border:1px solid #2f3440;
+  border-radius:999px;
+  padding:5px 11px;
+  font-size:12.5px;
+  font-weight:800;
+}
+.plate-dot{
+  width:10px;
+  height:10px;
+  border-radius:50%;
+  display:inline-block;
+  border:1px solid rgba(255,255,255,.3);
+}
+
+.nearest-actions{
+  display:flex;
+  gap:8px;
+  flex-wrap:wrap;
+  margin-top:10px;
+}
+.nearest-actions button{
+  padding:8px 13px;
+  font-size:12.5px;
+  background:#1f242e;
+  border-color:#464e60;
+}
+
+/* Inventario Dischi */
+.inv-list{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:10px;
+}
+@media (max-width:600px){
+  .inv-list{grid-template-columns:1fr}
+}
+.inv-row{
+  background:#0d0f13;
+  border:1px solid #292d36;
+  border-radius:11px;
+  padding:10px 12px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+}
+.inv-plate-info{
+  display:flex;
+  align-items:center;
+  gap:8px;
+}
+.inv-plate-kg{
+  font-size:15px;
+  font-weight:900;
+  color:#fff;
+  font-variant-numeric:tabular-nums;
+}
+.inv-side-hint{
+  font-size:11px;
+  color:var(--muted);
+}
+.inv-stepper{
+  display:flex;
+  align-items:center;
+  gap:6px;
+}
+.inv-stepper button{
+  width:32px;
+  height:32px;
+  padding:0;
+  border-radius:8px;
+  font-size:16px;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+}
+.inv-stepper input{
+  width:54px;
+  padding:6px;
+  text-align:center;
+  font-size:15px;
+}
+
 </style>
 </head>
 <body class="page-settings">
@@ -774,20 +1461,36 @@ input[type="number"]:focus,input[type="search"]:focus{border-color:var(--red)}
     <div class="brand" id="brandSettings">
       <div class="brandtext">7 KINGS CROSSFIT</div>
     </div>
+    <div class="headerbuttons">
+      <button type="button" class="perf-header-btn" id="openPerfHeaderBtn">PERFORMANCE</button>
+    </div>
   </header>
 
   <main class="settings-wrap">
-    <!-- Pulsante Menu Benchmark & Hero WOD -->
-    <button type="button" class="wod-launcher" id="openWodMenu">
-      <div class="wod-launcher-left">
-        <span class="wod-launcher-title">
-          BENCHMARK &amp; HERO WOD
-          <span class="wod-count-pill" id="wodCountPill">56 WOD</span>
-        </span>
-        <span class="wod-launcher-sub">Scegli un WOD ufficiale: il timer e i parametri si impostano in automatico</span>
-      </div>
-      <span class="wod-launcher-arrow">›</span>
-    </button>
+    <!-- Accesso rapido Benchmark/Hero WOD e Modulo PERFORMANCE -->
+    <div class="launchers-grid">
+      <button type="button" class="wod-launcher" id="openWodMenu">
+        <div class="wod-launcher-left">
+          <span class="wod-launcher-title">
+            BENCHMARK &amp; HERO WOD
+            <span class="wod-count-pill" id="wodCountPill">56 WOD</span>
+          </span>
+          <span class="wod-launcher-sub">Imposta in automatico timer e parametri del WOD</span>
+        </div>
+        <span class="wod-launcher-arrow">›</span>
+      </button>
+
+      <button type="button" class="perf-launcher" id="openPerfLauncher">
+        <div class="wod-launcher-left">
+          <span class="wod-launcher-title">
+            PERFORMANCE
+            <span class="perf-badge-pill">1RM · DISCHI</span>
+          </span>
+          <span class="wod-launcher-sub">Calcolatore 1RM, Percentuali, My PR e Dischi Bilanciere</span>
+        </div>
+        <span class="wod-launcher-arrow">›</span>
+      </button>
+    </div>
 
     <!-- Riepilogo WOD selezionato -->
     <section class="active-wod-card" id="activeWodCard">
@@ -912,6 +1615,317 @@ input[type="number"]:focus,input[type="search"]:focus{border-color:var(--red)}
     <div style="margin-top:6px;display:flex;gap:8px;flex-wrap:wrap" id="wodInfoMeta"></div>
     <div class="wod-info-desc" id="wodInfoDesc"></div>
     <button type="button" class="primary" id="closeWodInfoBtn" style="width:100%;padding:12px">TORNA AL TIMER</button>
+  </div>
+</div>
+
+
+<!-- ==================== PAGINA 3: PERFORMANCE ==================== -->
+<div class="page" id="performancePage">
+  <header class="top-header">
+    <button type="button" class="topbar-btn" id="perfBackBtn">‹ TIMER</button>
+    <div class="brand" id="brandPerf">
+      <div class="brandtext">7 KINGS CROSSFIT</div>
+    </div>
+    <div style="font-size:12px;font-weight:900;letter-spacing:1.5px;color:var(--red);text-transform:uppercase">PERFORMANCE</div>
+  </header>
+
+  <main class="settings-wrap">
+    <!-- Navigazione tra i due calcolatori -->
+    <nav class="perf-nav-bar" aria-label="Strumenti Performance">
+      <button type="button" class="perf-nav-btn active" id="nav1rmBtn" data-screen="1rm">1RM &amp; PERCENTAGE</button>
+      <button type="button" class="perf-nav-btn" id="navBarbellBtn" data-screen="barbell">BARBELL LOAD</button>
+    </nav>
+
+    <!-- ================= SCHERMATA 1: 1RM & PERCENTAGE CALCULATOR ================= -->
+    <div class="perf-screen active" id="screen1rm">
+      <section class="section-card">
+        <div class="submode-tabs" role="tablist">
+          <button type="button" class="submode-tab active" id="tabMode1rm" data-sub="calc1rm">A. 1RM Calculator</button>
+          <button type="button" class="submode-tab" id="tabModePct" data-sub="calcpct">B. Percentage Calculator</button>
+        </div>
+
+        <!-- MODALITÀ A: 1RM CALCULATOR -->
+        <div class="submode-pane active" id="paneCalc1rm" style="margin-top:16px">
+          <div class="field-group">
+            <label for="exSelect1rm">Esercizio</label>
+            <select id="exSelect1rm" class="perf-select"></select>
+          </div>
+          <div class="field-group" id="customExWrap1rm" style="display:none">
+            <label for="customExInput1rm">Nome esercizio personalizzato</label>
+            <input type="text" id="customExInput1rm" class="perf-input" placeholder="Es. Hip Thrust, Pendlay Row...">
+          </div>
+
+          <div class="row">
+            <div class="field-group">
+              <label for="weight1rm">Peso sollevato (kg)</label>
+              <input type="number" id="weight1rm" min="0.5" step="0.5" value="100" inputmode="decimal">
+            </div>
+            <div class="field-group">
+              <label for="reps1rm">Ripetizioni (1 – 15)</label>
+              <input type="number" id="reps1rm" min="1" max="15" step="1" value="5" inputmode="numeric">
+            </div>
+          </div>
+
+          <div>
+            <label>Selezione rapida ripetizioni</label>
+            <div class="reps-chips" id="repsQuickChips"></div>
+          </div>
+
+          <div class="perf-alert" id="repsWarning1rm">
+            ⚠️ Attenzione: oltre le 10 ripetizioni la formula di Epley riduce la propria accuratezza e può sovrastimare il reale 1RM.
+          </div>
+
+          <div class="perf-alert danger" id="error1rm"></div>
+
+          <div class="result-hero">
+            <div class="result-hero-main">
+              <span class="result-hero-label" id="res1rmBadge">1RM STIMATO (EPLEY)</span>
+              <div class="result-hero-value" id="res1rmValue">116.5 kg</div>
+              <div class="result-hero-sub" id="res1rmRaw">Valore esatto: 116.67 kg · Arrotondato a 0,5 kg</div>
+            </div>
+            <div class="result-hero-actions">
+              <button type="button" id="calcPlatesFrom1rmBtn">DISCHI 1RM</button>
+              <button type="button" class="primary" id="savePrBtn">SALVA IN MY PR</button>
+            </div>
+          </div>
+
+          <!-- Percentuale personalizzata in 1RM -->
+          <div class="custom-pct-box">
+            <div class="custom-pct-input-wrap">
+              <label for="customPct1rm" style="margin:0;white-space:nowrap">% Personalizzata:</label>
+              <input type="number" id="customPct1rm" min="1" max="150" step="0.5" value="82" inputmode="decimal">
+              <span style="font-weight:900;color:var(--muted)">%</span>
+            </div>
+            <div class="custom-pct-res">
+              <span class="custom-pct-kg" id="customPct1rmRes">95.5 kg</span>
+              <button type="button" class="primary" id="customPct1rmPlatesBtn">CALCOLA DISCHI</button>
+            </div>
+          </div>
+
+          <!-- Tabella Percentuali 1RM -->
+          <div>
+            <div class="pct-toolbar">
+              <h3 class="section-title" style="margin:0">Tabella percentuali</h3>
+              <button type="button" class="toggle-110-btn" id="toggle110Btn1rm">Estendi al 110%</button>
+            </div>
+            <table class="pct-table" aria-label="Tabella percentuali 1RM">
+              <thead>
+                <tr>
+                  <th>Percentuale</th>
+                  <th>Carico (0,5 kg)</th>
+                  <th style="text-align:right">Bilanciere</th>
+                </tr>
+              </thead>
+              <tbody id="pctTableBody1rm"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- MODALITÀ B: PERCENTAGE CALCULATOR -->
+        <div class="submode-pane" id="paneCalcPct" style="margin-top:16px">
+          <div class="field-group">
+            <label for="exSelectPct">Esercizio</label>
+            <select id="exSelectPct" class="perf-select"></select>
+          </div>
+          <div class="field-group" id="customExWrapPct" style="display:none">
+            <label for="customExInputPct">Nome esercizio personalizzato</label>
+            <input type="text" id="customExInputPct" class="perf-input" placeholder="Es. Hip Thrust, Pendlay Row...">
+          </div>
+
+          <!-- Caricamento rapido da MY PR se presente -->
+          <div id="savedPrQuickWrap" style="display:none">
+            <label>Carica massimale salvato in My PR</label>
+            <div class="presets" id="savedPrQuickChips" style="margin-top:4px"></div>
+          </div>
+
+          <div class="row">
+            <div class="field-group">
+              <label for="inputMaxPct">Massimale 1RM (kg)</label>
+              <input type="number" id="inputMaxPct" min="0.5" step="0.5" value="120" inputmode="decimal">
+            </div>
+            <div class="field-group">
+              <label for="inputTargetPct">Percentuale (%)</label>
+              <input type="number" id="inputTargetPct" min="1" max="150" step="0.5" value="80" inputmode="decimal">
+            </div>
+          </div>
+
+          <div>
+            <label>Percentuali rapide</label>
+            <div class="presets" id="quickPctChips" style="margin-top:4px"></div>
+          </div>
+
+          <div class="perf-alert danger" id="errorPct"></div>
+
+          <div class="result-hero">
+            <div class="result-hero-main">
+              <span class="result-hero-label" id="resPctLabel">80% DI 120 KG</span>
+              <div class="result-hero-value" id="resPctValue">96.0 kg</div>
+              <div class="result-hero-sub" id="resPctSub">Valore esatto: 96.00 kg · Arrotondato a 0,5 kg</div>
+            </div>
+            <div class="result-hero-actions">
+              <button type="button" class="primary" id="goPlatesFromPctBtn">CALCOLA DISCHI</button>
+            </div>
+          </div>
+
+          <div>
+            <div class="pct-toolbar">
+              <h3 class="section-title" style="margin:0">Tabella percentuali automatica</h3>
+              <button type="button" class="toggle-110-btn" id="toggle110BtnPct">Estendi al 110%</button>
+            </div>
+            <table class="pct-table" aria-label="Tabella percentuali massimale">
+              <thead>
+                <tr>
+                  <th>Percentuale</th>
+                  <th>Carico (0,5 kg)</th>
+                  <th style="text-align:right">Bilanciere</th>
+                </tr>
+              </thead>
+              <tbody id="pctTableBodyPct"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- SEZIONE MY PR -->
+      <section class="section-card" id="myPrSection">
+        <div class="pct-toolbar">
+          <h2 class="section-title" style="margin:0">MY PR — Storico Massimali</h2>
+          <button type="button" id="openAddPrModalBtn">+ Aggiungi PR</button>
+        </div>
+
+        <div class="field-group">
+          <label for="prFilterExercise">Filtra per esercizio</label>
+          <select id="prFilterExercise" class="perf-select"></select>
+        </div>
+
+        <div class="pr-summary-grid" id="prSummaryGrid"></div>
+
+        <div class="pr-list" id="prHistoryList"></div>
+      </section>
+    </div>
+
+    <!-- ================= SCHERMATA 2: BARBELL LOAD CALCULATOR ================= -->
+    <div class="perf-screen" id="screenBarbell">
+      <!-- Contesto esercizio trasferito da Percentage Calculator -->
+      <div class="context-banner" id="barbellContextBanner">
+        <span id="barbellContextText"></span>
+        <button type="button" id="clearBarbellContextBtn" style="padding:5px 9px;font-size:11px">✕</button>
+      </div>
+
+      <section class="section-card">
+        <h2 class="section-title">1. Peso target e bilanciere</h2>
+
+        <div class="field-group">
+          <label for="targetLoadInput">Peso totale target (kg)</label>
+          <input type="number" id="targetLoadInput" min="0" step="0.5" value="100" inputmode="decimal">
+        </div>
+
+        <div class="field-group">
+          <label>Seleziona bilanciere</label>
+          <div class="barbell-grid" id="barbellSelectGrid">
+            <button type="button" class="barbell-btn active" data-bb="20"><span class="b-kg">20 kg</span><span class="b-lbl">Olimpico Uomo</span></button>
+            <button type="button" class="barbell-btn" data-bb="15"><span class="b-kg">15 kg</span><span class="b-lbl">Olimpico Donna</span></button>
+            <button type="button" class="barbell-btn" data-bb="10"><span class="b-kg">10 kg</span><span class="b-lbl">Tecnico</span></button>
+            <button type="button" class="barbell-btn" data-bb="custom"><span class="b-kg">Custom</span><span class="b-lbl">Personalizzato</span></button>
+          </div>
+        </div>
+
+        <div class="field-group" id="customBarbellWrap" style="display:none">
+          <label for="customBarbellInput">Peso bilanciere personalizzato (kg)</label>
+          <input type="number" id="customBarbellInput" min="0" step="0.5" value="12" inputmode="decimal">
+        </div>
+      </section>
+
+      <section class="section-card">
+        <h2 class="section-title">2. Carico sul bilanciere</h2>
+
+        <div class="perf-alert danger" id="barbellStatusAlert">
+          <div id="barbellAlertMsg"></div>
+          <div class="nearest-actions" id="nearestLoadButtons"></div>
+        </div>
+
+        <div class="load-kpis" style="margin-top:12px">
+          <div class="load-kpi accent">
+            <div class="load-kpi-lbl">Peso Totale</div>
+            <div class="load-kpi-val" id="kpiTotalWeight">100 kg</div>
+          </div>
+          <div class="load-kpi">
+            <div class="load-kpi-lbl">Peso per Lato</div>
+            <div class="load-kpi-val" id="kpiSideWeight">40 kg</div>
+          </div>
+          <div class="load-kpi">
+            <div class="load-kpi-lbl">Bilanciere</div>
+            <div class="load-kpi-val" id="kpiBarbellWeight">20 kg</div>
+          </div>
+        </div>
+
+        <!-- Grafica Bilanciere -->
+        <div class="barbell-visual-box" style="margin-top:14px">
+          <div class="barbell-stage" id="barbellStage" aria-label="Rappresentazione grafica bilanciere"></div>
+          <div class="plates-breakdown" id="platesBreakdown"></div>
+        </div>
+      </section>
+
+      <section class="section-card">
+        <div class="pct-toolbar">
+          <h2 class="section-title" style="margin:0">3. Inventario dischi nel box (totali)</h2>
+          <button type="button" id="resetInventoryBtn" style="padding:7px 11px;font-size:12px">Ripristina default</button>
+        </div>
+        <p class="hint" style="margin:0 0 12px">Le quantità indicano i <strong>dischi totali</strong> disponibili nel box (es. 2 unità = 1 disco per lato).</p>
+
+        <div class="inv-list" id="plateInventoryList"></div>
+
+        <div class="delay-row" style="margin-top:14px;padding-top:12px;border-top:1px solid #252932">
+          <input type="number" id="newPlateWeightInput" min="0.25" max="50" step="0.25" placeholder="Nuovo disco (kg)" style="max-width:175px;font-size:14px;padding:10px 12px" inputmode="decimal">
+          <button type="button" id="addCustomPlateBtn" style="padding:10px 14px;font-size:13px">+ Aggiungi taglio disco</button>
+        </div>
+      </section>
+    </div>
+  </main>
+</div>
+
+<!-- Modale Salva / Modifica PR -->
+<div class="modal-backdrop" id="prModal" role="dialog" aria-modal="true" aria-labelledby="prModalTitle">
+  <div class="wod-info-box" style="max-width:430px">
+    <div class="wod-modal-top">
+      <h3 id="prModalTitle">Salva in My PR</h3>
+      <button type="button" class="close-x" id="closePrModal" aria-label="Chiudi">✕</button>
+    </div>
+    <div style="margin-top:14px;display:flex;flex-direction:column;gap:12px">
+      <div>
+        <label for="prModalExercise">Esercizio</label>
+        <select id="prModalExercise" class="perf-select"></select>
+      </div>
+      <div id="prModalCustomExWrap" style="display:none">
+        <label for="prModalCustomEx">Nome esercizio</label>
+        <input type="text" id="prModalCustomEx" class="perf-input" placeholder="Nome esercizio">
+      </div>
+      <div class="row">
+        <div>
+          <label for="prModalWeight">Carico 1RM (kg)</label>
+          <input type="number" id="prModalWeight" min="0.5" step="0.5" inputmode="decimal">
+        </div>
+        <div>
+          <label for="prModalDate">Data</label>
+          <input type="date" id="prModalDate" class="perf-input">
+        </div>
+      </div>
+      <div>
+        <label>Tipologia risultato</label>
+        <div class="submode-tabs" id="prModalTypeTabs">
+          <button type="button" class="submode-tab active" data-prtype="real">PR Reale</button>
+          <button type="button" class="submode-tab" data-prtype="estimate">Stima</button>
+        </div>
+      </div>
+      <div>
+        <label for="prModalNote">Nota (opzionale)</label>
+        <input type="text" id="prModalNote" class="perf-input" placeholder="Es. 5 reps × 100 kg (Epley)">
+      </div>
+      <div class="modal-actions" style="margin-top:6px">
+        <button type="button" id="cancelPrModalBtn">Annulla</button>
+        <button type="button" class="primary" id="confirmSavePrBtn">SALVA PR</button>
+      </div>
+    </div>
   </div>
 </div>
 
@@ -1860,6 +2874,10 @@ document.addEventListener('fullscreenchange', () => {
 
 /* ===== SCORCIATOIE DA TASTIERA (PC) ===== */
 document.addEventListener('keydown', e => {
+  if($('prModal').classList.contains('open')){
+    if(e.key === 'Escape') closePrModal();
+    return;
+  }
   if($('wodModal').classList.contains('open')){
     if(e.key === 'Escape') closeWodModal();
     return;
@@ -1890,7 +2908,7 @@ document.addEventListener('keydown', e => {
 
 /* ===== LOGO PERSONALIZZATO (SINCRONIZZATO SU ENTRAMBE LE PAGINE) ===== */
 function applyLogo(dataUrl){
-  ['brandSettings', 'brandTimer'].forEach(id => {
+  ['brandSettings', 'brandTimer', 'brandPerf'].forEach(id => {
     const container = $(id);
     const old = container.querySelector('.brandlogo');
     if(old) old.remove();
@@ -1907,6 +2925,1077 @@ try{
   const savedLogo = localStorage.getItem('7k-logo');
   if(savedLogo) applyLogo(savedLogo);
 }catch(e){}
+
+
+/* =========================================================
+   MODULO PERFORMANCE — 1RM, PERCENTUALI, MY PR, BARBELL LOAD
+   ========================================================= */
+const PERF_EXERCISES = [
+  'Back Squat',
+  'Front Squat',
+  'Overhead Squat',
+  'Deadlift',
+  'Sumo Deadlift',
+  'Bench Press',
+  'Strict Press',
+  'Push Press',
+  'Push Jerk',
+  'Split Jerk',
+  'Clean',
+  'Power Clean',
+  'Squat Clean',
+  'Snatch',
+  'Power Snatch',
+  'Squat Snatch',
+  'Thruster',
+  'Altro'
+];
+
+const PR_STORAGE_KEY = '7k-performance-prs';
+const PLATES_STORAGE_KEY = '7k-performance-plates';
+
+const DEFAULT_PLATE_INVENTORY = [
+  { weight: 25, qty: 2, custom: false },
+  { weight: 20, qty: 2, custom: false },
+  { weight: 15, qty: 2, custom: false },
+  { weight: 10, qty: 2, custom: false },
+  { weight: 5, qty: 2, custom: false },
+  { weight: 2.5, qty: 2, custom: false },
+  { weight: 1.25, qty: 2, custom: false },
+  { weight: 0.5, qty: 2, custom: false }
+];
+
+let perfState = {
+  screen: '1rm',
+  subMode: 'calc1rm',
+  extend110_1rm: false,
+  extend110_pct: false,
+  selectedBarbell: 20,
+  barbellContext: '',
+  editingPrId: null,
+  prModalType: 'real',
+  prs: [],
+  plates: []
+};
+
+/* Helpers numerici */
+function roundToHalf(val){
+  if(!Number.isFinite(val) || val <= 0) return 0;
+  return Math.round(val * 2) / 2;
+}
+function fmtKg(val){
+  if(!Number.isFinite(val)) return '0 kg';
+  const clean = Math.round(val * 100) / 100;
+  return `${Number.isInteger(clean) ? clean : clean.toFixed(1).replace(/\.0$/, '')} kg`;
+}
+function calcEpley1RM(weight, reps){
+  if(!Number.isFinite(weight) || weight <= 0) return { raw: 0, rounded: 0 };
+  if(!Number.isInteger(reps) || reps < 1 || reps > 15) return { raw: 0, rounded: 0 };
+  const raw = reps === 1 ? weight : weight * (1 + reps / 30);
+  return { raw, rounded: roundToHalf(raw) };
+}
+function todayISO(){
+  const d = new Date();
+  const y = d.getFullYear();
+  const m = String(d.getMonth() + 1).padStart(2, '0');
+  const day = String(d.getDate()).padStart(2, '0');
+  return `${y}-${m}-${day}`;
+}
+function fmtDateIT(iso){
+  if(!iso || !/^\d{4}-\d{2}-\d{2}$/.test(iso)) return iso || '';
+  const [y, m, d] = iso.split('-');
+  return `${d}/${m}/${y}`;
+}
+
+/* Persistenza LocalStorage */
+function loadPerfStorage(){
+  try{
+    const rawPrs = localStorage.getItem(PR_STORAGE_KEY);
+    if(rawPrs){
+      const parsed = JSON.parse(rawPrs);
+      if(Array.isArray(parsed)) perfState.prs = parsed;
+    }
+  }catch(e){ perfState.prs = []; }
+
+  try{
+    const rawPlates = localStorage.getItem(PLATES_STORAGE_KEY);
+    if(rawPlates){
+      const parsed = JSON.parse(rawPlates);
+      if(Array.isArray(parsed) && parsed.length){
+        perfState.plates = parsed
+          .map(p => ({
+            weight: Number(p.weight),
+            qty: Math.max(0, Math.floor(Number(p.qty) || 0)),
+            custom: Boolean(p.custom)
+          }))
+          .filter(p => Number.isFinite(p.weight) && p.weight > 0)
+          .sort((a, b) => b.weight - a.weight);
+      }
+    }
+  }catch(e){}
+
+  if(!perfState.plates.length){
+    perfState.plates = DEFAULT_PLATE_INVENTORY.map(p => ({ ...p }));
+  }
+}
+
+function savePrsToStorage(){
+  try{ localStorage.setItem(PR_STORAGE_KEY, JSON.stringify(perfState.prs)); }catch(e){}
+}
+function savePlatesToStorage(){
+  try{ localStorage.setItem(PLATES_STORAGE_KEY, JSON.stringify(perfState.plates)); }catch(e){}
+}
+
+/* Navigazione pagina PERFORMANCE */
+const isPerformancePage = () => document.body.classList.contains('page-performance');
+
+function showPerformancePage(targetScreen = '1rm'){
+  document.body.classList.remove('page-settings', 'page-timer');
+  document.body.classList.add('page-performance');
+  switchPerfScreen(targetScreen);
+  window.scrollTo(0, 0);
+  try{ history.pushState({ page: 'performance' }, ''); }catch(e){}
+}
+
+function leavePerformancePage(){
+  closePrModal();
+  document.body.classList.remove('page-performance', 'page-timer');
+  document.body.classList.add('page-settings');
+  window.scrollTo(0, 0);
+}
+
+function switchPerfScreen(screen){
+  perfState.screen = screen;
+  $('nav1rmBtn').classList.toggle('active', screen === '1rm');
+  $('navBarbellBtn').classList.toggle('active', screen === 'barbell');
+  $('screen1rm').classList.toggle('active', screen === '1rm');
+  $('screenBarbell').classList.toggle('active', screen === 'barbell');
+  if(screen === 'barbell') updateBarbellCalculator();
+  else{
+    update1RMCalculator();
+    updatePercentageCalculator();
+    renderMyPrSection();
+  }
+}
+
+$('openPerfHeaderBtn').onclick = () => showPerformancePage('1rm');
+$('openPerfLauncher').onclick = () => showPerformancePage('1rm');
+$('perfBackBtn').onclick = leavePerformancePage;
+$('nav1rmBtn').onclick = () => switchPerfScreen('1rm');
+$('navBarbellBtn').onclick = () => switchPerfScreen('barbell');
+
+window.addEventListener('popstate', () => {
+  if(isPerformancePage()) leavePerformancePage();
+});
+
+/* Popolamento selettori esercizi */
+function populateExerciseSelects(){
+  const optionsHtml = PERF_EXERCISES.map(ex => `<option value="${ex}">${ex}</option>`).join('');
+  $('exSelect1rm').innerHTML = optionsHtml;
+  $('exSelectPct').innerHTML = optionsHtml;
+  $('prModalExercise').innerHTML = optionsHtml;
+
+  const filterHtml = '<option value="ALL">Tutti gli esercizi</option>' + optionsHtml;
+  $('prFilterExercise').innerHTML = filterHtml;
+}
+
+function getExerciseLabel(selectId, customInputId){
+  const sel = $(selectId).value;
+  if(sel === 'Altro'){
+    const custom = $(customInputId).value.trim();
+    return custom || 'Altro';
+  }
+  return sel;
+}
+
+$('exSelect1rm').onchange = () => {
+  $('customExWrap1rm').style.display = $('exSelect1rm').value === 'Altro' ? 'block' : 'none';
+};
+$('exSelectPct').onchange = () => {
+  $('customExWrapPct').style.display = $('exSelectPct').value === 'Altro' ? 'block' : 'none';
+  updateSavedPrQuickChips();
+  updatePercentageCalculator();
+};
+$('prModalExercise').onchange = () => {
+  $('prModalCustomExWrap').style.display = $('prModalExercise').value === 'Altro' ? 'block' : 'none';
+};
+
+/* Switch Modalità A (1RM) / Modalità B (Percentage) */
+function switchPerfSubMode(sub){
+  perfState.subMode = sub;
+  $('tabMode1rm').classList.toggle('active', sub === 'calc1rm');
+  $('tabModePct').classList.toggle('active', sub === 'calcpct');
+  $('paneCalc1rm').classList.toggle('active', sub === 'calc1rm');
+  $('paneCalcPct').classList.toggle('active', sub === 'calcpct');
+  if(sub === 'calcpct'){
+    updateSavedPrQuickChips();
+    updatePercentageCalculator();
+  }else{
+    update1RMCalculator();
+  }
+}
+$('tabMode1rm').onclick = () => switchPerfSubMode('calc1rm');
+$('tabModePct').onclick = () => switchPerfSubMode('calcpct');
+
+/* Costruzione tabella percentuali (50% - 100% / 110%, step 5%) */
+function renderPctTable(tbodyEl, base1RM, extend110, highlightPct, exerciseContextName){
+  const maxPct = extend110 ? 110 : 100;
+  const rows = [];
+  for(let p = 50; p <= maxPct; p += 5){
+    const load = base1RM > 0 ? roundToHalf(base1RM * (p / 100)) : 0;
+    const isHl = Number.isFinite(highlightPct) && Math.abs(highlightPct - p) < 0.01;
+    const isOver = p > 100;
+    rows.push(`<tr class="${isHl ? 'row-highlight' : ''} ${isOver ? 'row-overload' : ''}">
+      <td>${p}%</td>
+      <td>${base1RM > 0 ? fmtKg(load) : '—'}</td>
+      <td style="text-align:right">
+        <button type="button" class="pct-mini-btn" data-load="${load}" data-pct="${p}" ${base1RM <= 0 ? 'disabled' : ''}>Dischi ▶</button>
+      </td>
+    </tr>`);
+  }
+  tbodyEl.innerHTML = rows.join('');
+  tbodyEl.querySelectorAll('.pct-mini-btn').forEach(btn => {
+    btn.onclick = () => {
+      const w = Number(btn.dataset.load);
+      const p = btn.dataset.pct;
+      if(w > 0){
+        transferToBarbellCalculator(w, `${exerciseContextName} · ${p}% di ${fmtKg(base1RM)}`);
+      }
+    };
+  });
+}
+
+/* ===== MODALITÀ A: 1RM CALCULATOR ===== */
+function buildRepsQuickChips(){
+  let html = '';
+  for(let r = 1; r <= 15; r++){
+    html += `<button type="button" data-r="${r}" class="${r === 5 ? 'chip-active' : ''}">${r}</button>`;
+  }
+  $('repsQuickChips').innerHTML = html;
+  $('repsQuickChips').querySelectorAll('button').forEach(btn => {
+    btn.onclick = () => {
+      $('reps1rm').value = btn.dataset.r;
+      update1RMCalculator();
+    };
+  });
+}
+
+function update1RMCalculator(){
+  const weight = Number($('weight1rm').value);
+  const repsRaw = Number($('reps1rm').value);
+  const reps = Math.floor(repsRaw);
+
+  $('repsQuickChips').querySelectorAll('button').forEach(b => {
+    b.classList.toggle('chip-active', Number(b.dataset.r) === reps && repsRaw === reps);
+  });
+
+  const errEl = $('error1rm');
+  const warnEl = $('repsWarning1rm');
+
+  if(!Number.isFinite(weight) || weight <= 0){
+    errEl.textContent = 'Inserisci un peso sollevato valido maggiore di 0 kg.';
+    errEl.classList.add('visible');
+    warnEl.classList.remove('visible');
+    $('res1rmValue').textContent = '—';
+    $('res1rmRaw').textContent = 'In attesa di un peso valido';
+    $('savePrBtn').disabled = true;
+    $('calcPlatesFrom1rmBtn').disabled = true;
+    $('customPct1rmRes').textContent = '—';
+    $('customPct1rmPlatesBtn').disabled = true;
+    renderPctTable($('pctTableBody1rm'), 0, perfState.extend110_1rm, null, '');
+    return;
+  }
+
+  if(!Number.isFinite(repsRaw) || reps !== repsRaw || reps < 1 || reps > 15){
+    errEl.textContent = 'Le ripetizioni devono essere un numero intero compreso tra 1 e 15.';
+    errEl.classList.add('visible');
+    warnEl.classList.remove('visible');
+    $('res1rmValue').textContent = '—';
+    $('res1rmRaw').textContent = 'Intervallo consentito: 1 – 15 ripetizioni';
+    $('savePrBtn').disabled = true;
+    $('calcPlatesFrom1rmBtn').disabled = true;
+    $('customPct1rmRes').textContent = '—';
+    $('customPct1rmPlatesBtn').disabled = true;
+    renderPctTable($('pctTableBody1rm'), 0, perfState.extend110_1rm, null, '');
+    return;
+  }
+
+  errEl.classList.remove('visible');
+  warnEl.classList.toggle('visible', reps > 10);
+
+  const { raw, rounded } = calcEpley1RM(weight, reps);
+  $('res1rmBadge').textContent = reps === 1 ? '1RM REALE (1 REP)' : `1RM STIMATO · EPLEY (${reps} REPS)`;
+  $('res1rmValue').textContent = fmtKg(rounded);
+  $('res1rmRaw').textContent = reps === 1
+    ? `Carico massimale singolo: ${fmtKg(rounded)}`
+    : `Formula Epley: ${raw.toFixed(2)} kg → arrotondato a ${fmtKg(rounded)}`;
+
+  $('savePrBtn').disabled = false;
+  $('calcPlatesFrom1rmBtn').disabled = false;
+
+  const exName = getExerciseLabel('exSelect1rm', 'customExInput1rm');
+  const customPct = Number($('customPct1rm').value);
+  if(Number.isFinite(customPct) && customPct > 0 && customPct <= 200){
+    const customLoad = roundToHalf(rounded * (customPct / 100));
+    $('customPct1rmRes').textContent = fmtKg(customLoad);
+    $('customPct1rmPlatesBtn').disabled = customLoad <= 0;
+  }else{
+    $('customPct1rmRes').textContent = '—';
+    $('customPct1rmPlatesBtn').disabled = true;
+  }
+
+  renderPctTable($('pctTableBody1rm'), rounded, perfState.extend110_1rm, null, exName);
+}
+
+$('weight1rm').addEventListener('input', update1RMCalculator);
+$('reps1rm').addEventListener('input', update1RMCalculator);
+$('customPct1rm').addEventListener('input', update1RMCalculator);
+
+$('toggle110Btn1rm').onclick = () => {
+  perfState.extend110_1rm = !perfState.extend110_1rm;
+  $('toggle110Btn1rm').classList.toggle('active', perfState.extend110_1rm);
+  $('toggle110Btn1rm').textContent = perfState.extend110_1rm ? 'Riduci al 100%' : 'Estendi al 110%';
+  update1RMCalculator();
+};
+
+$('calcPlatesFrom1rmBtn').onclick = () => {
+  const weight = Number($('weight1rm').value);
+  const reps = Math.floor(Number($('reps1rm').value));
+  const { rounded } = calcEpley1RM(weight, reps);
+  if(rounded > 0){
+    const exName = getExerciseLabel('exSelect1rm', 'customExInput1rm');
+    transferToBarbellCalculator(rounded, `${exName} · 100% 1RM`);
+  }
+};
+
+$('customPct1rmPlatesBtn').onclick = () => {
+  const weight = Number($('weight1rm').value);
+  const reps = Math.floor(Number($('reps1rm').value));
+  const { rounded } = calcEpley1RM(weight, reps);
+  const pct = Number($('customPct1rm').value);
+  if(rounded > 0 && Number.isFinite(pct) && pct > 0){
+    const load = roundToHalf(rounded * (pct / 100));
+    const exName = getExerciseLabel('exSelect1rm', 'customExInput1rm');
+    transferToBarbellCalculator(load, `${exName} · ${pct}% di ${fmtKg(rounded)}`);
+  }
+};
+
+$('savePrBtn').onclick = () => {
+  const weight = Number($('weight1rm').value);
+  const reps = Math.floor(Number($('reps1rm').value));
+  const { rounded } = calcEpley1RM(weight, reps);
+  if(rounded <= 0) return;
+
+  const exSelectVal = $('exSelect1rm').value;
+  const customExVal = $('customExInput1rm').value.trim();
+  const isReal = reps === 1;
+  const note = isReal ? '1 rep massimale' : `${reps} reps × ${fmtKg(weight)} (Epley)`;
+
+  openPrModal({
+    id: null,
+    exerciseSelect: exSelectVal,
+    customExercise: customExVal,
+    weight: rounded,
+    date: todayISO(),
+    type: isReal ? 'real' : 'estimate',
+    note
+  });
+};
+
+/* ===== MODALITÀ B: PERCENTAGE CALCULATOR ===== */
+function buildQuickPctChips(){
+  const list = [50, 60, 65, 70, 75, 80, 85, 90, 95, 100];
+  $('quickPctChips').innerHTML = list.map(p => `<button type="button" data-p="${p}">${p}%</button>`).join('');
+  $('quickPctChips').querySelectorAll('button').forEach(btn => {
+    btn.onclick = () => {
+      $('inputTargetPct').value = btn.dataset.p;
+      updatePercentageCalculator();
+    };
+  });
+}
+
+function getExerciseStats(exName){
+  const matching = perfState.prs.filter(p => p.exercise.toLowerCase() === exName.toLowerCase());
+  if(!matching.length) return null;
+  let best = matching[0];
+  let latest = matching[0];
+  matching.forEach(item => {
+    if(item.weight > best.weight || (item.weight === best.weight && item.type === 'real' && best.type !== 'real')){
+      best = item;
+    }
+    if(item.date > latest.date || (item.date === latest.date && (item.createdAt || 0) > (latest.createdAt || 0))){
+      latest = item;
+    }
+  });
+  return { best, latest, count: matching.length };
+}
+
+function updateSavedPrQuickChips(){
+  const exName = getExerciseLabel('exSelectPct', 'customExInputPct');
+  const stats = getExerciseStats(exName);
+  const wrap = $('savedPrQuickWrap');
+  const chipsEl = $('savedPrQuickChips');
+  if(!stats){
+    wrap.style.display = 'none';
+    return;
+  }
+  wrap.style.display = 'block';
+  let html = `<button type="button" data-val="${stats.best.weight}">Miglior PR: ${fmtKg(stats.best.weight)} (${stats.best.type === 'real' ? 'Reale' : 'Stima'})</button>`;
+  if(stats.latest.id !== stats.best.id){
+    html += `<button type="button" data-val="${stats.latest.weight}">Ultimo PR: ${fmtKg(stats.latest.weight)} (${fmtDateIT(stats.latest.date)})</button>`;
+  }
+  chipsEl.innerHTML = html;
+  chipsEl.querySelectorAll('button').forEach(b => {
+    b.onclick = () => {
+      $('inputMaxPct').value = b.dataset.val;
+      updatePercentageCalculator();
+    };
+  });
+}
+
+function updatePercentageCalculator(){
+  const maxVal = Number($('inputMaxPct').value);
+  const pctVal = Number($('inputTargetPct').value);
+  const exName = getExerciseLabel('exSelectPct', 'customExInputPct');
+
+  $('quickPctChips').querySelectorAll('button').forEach(b => {
+    b.classList.toggle('chip-active', Number(b.dataset.p) === pctVal);
+  });
+
+  const errEl = $('errorPct');
+  if(!Number.isFinite(maxVal) || maxVal <= 0 || !Number.isFinite(pctVal) || pctVal <= 0 || pctVal > 200){
+    errEl.textContent = 'Inserisci un massimale (> 0 kg) e una percentuale validi (1% – 200%).';
+    errEl.classList.add('visible');
+    $('resPctValue').textContent = '—';
+    $('resPctSub').textContent = 'In attesa di valori validi';
+    $('goPlatesFromPctBtn').disabled = true;
+    renderPctTable($('pctTableBodyPct'), maxVal > 0 ? maxVal : 0, perfState.extend110_pct, null, exName);
+    return;
+  }
+
+  errEl.classList.remove('visible');
+  const raw = maxVal * (pctVal / 100);
+  const rounded = roundToHalf(raw);
+
+  $('resPctLabel').textContent = `${exName.toUpperCase()} · ${pctVal}% DI ${fmtKg(maxVal)}`;
+  $('resPctValue').textContent = fmtKg(rounded);
+  $('resPctSub').textContent = `Calcolo esatto: ${raw.toFixed(2)} kg → arrotondato a ${fmtKg(rounded)}`;
+  $('goPlatesFromPctBtn').disabled = rounded <= 0;
+
+  renderPctTable($('pctTableBodyPct'), maxVal, perfState.extend110_pct, pctVal, exName);
+}
+
+$('inputMaxPct').addEventListener('input', updatePercentageCalculator);
+$('inputTargetPct').addEventListener('input', updatePercentageCalculator);
+$('customExInputPct').addEventListener('input', () => {
+  updateSavedPrQuickChips();
+  updatePercentageCalculator();
+});
+
+$('toggle110BtnPct').onclick = () => {
+  perfState.extend110_pct = !perfState.extend110_pct;
+  $('toggle110BtnPct').classList.toggle('active', perfState.extend110_pct);
+  $('toggle110BtnPct').textContent = perfState.extend110_pct ? 'Riduci al 100%' : 'Estendi al 110%';
+  updatePercentageCalculator();
+};
+
+$('goPlatesFromPctBtn').onclick = () => {
+  const maxVal = Number($('inputMaxPct').value);
+  const pctVal = Number($('inputTargetPct').value);
+  if(maxVal > 0 && pctVal > 0){
+    const load = roundToHalf(maxVal * (pctVal / 100));
+    const exName = getExerciseLabel('exSelectPct', 'customExInputPct');
+    transferToBarbellCalculator(load, `${exName} · ${pctVal}% di ${fmtKg(maxVal)}`);
+  }
+};
+
+/* ===== SEZIONE MY PR ===== */
+function renderMyPrSection(){
+  const prevFilter = $('prFilterExercise').value || 'ALL';
+  const extraExercises = [...new Set(perfState.prs.map(p => p.exercise).filter(ex => !PERF_EXERCISES.includes(ex)))];
+  const allFilterOptions = ['<option value="ALL">Tutti gli esercizi</option>']
+    .concat(PERF_EXERCISES.map(ex => `<option value="${ex}">${ex}</option>`))
+    .concat(extraExercises.map(ex => `<option value="${ex}">${ex}</option>`));
+  $('prFilterExercise').innerHTML = allFilterOptions.join('');
+  if([...$('prFilterExercise').options].some(o => o.value === prevFilter)){
+    $('prFilterExercise').value = prevFilter;
+  }
+  const filterEx = $('prFilterExercise').value || 'ALL';
+  const filtered = filterEx === 'ALL'
+    ? [...perfState.prs]
+    : perfState.prs.filter(p => p.exercise === filterEx);
+
+  filtered.sort((a, b) => {
+    if(b.date !== a.date) return b.date.localeCompare(a.date);
+    return (b.createdAt || 0) - (a.createdAt || 0);
+  });
+
+  // Summary cards: Miglior PR storico e Ultimo PR
+  const summaryGrid = $('prSummaryGrid');
+  if(!filtered.length){
+    summaryGrid.innerHTML = '';
+    $('prHistoryList').innerHTML = `<div class="wod-empty" style="padding:20px 10px">Nessun PR salvato${filterEx !== 'ALL' ? ' per ' + filterEx : ''}. Calcola un 1RM o premi <strong>+ Aggiungi PR</strong> per registrarlo.</div>`;
+    return;
+  }
+
+  let bestPr = filtered[0];
+  filtered.forEach(item => {
+    if(item.weight > bestPr.weight || (item.weight === bestPr.weight && item.type === 'real' && bestPr.type !== 'real')){
+      bestPr = item;
+    }
+  });
+  const latestPr = filtered[0];
+
+  summaryGrid.innerHTML = `
+    <div class="pr-stat-card">
+      <span class="pr-stat-label">Miglior PR storico${filterEx !== 'ALL' ? ' · ' + filterEx : ''}</span>
+      <span class="pr-stat-val">${fmtKg(bestPr.weight)}</span>
+      <span class="pr-stat-meta">${filterEx === 'ALL' ? bestPr.exercise + ' · ' : ''}${fmtDateIT(bestPr.date)} · ${bestPr.type === 'real' ? 'PR Reale' : 'Stima'}</span>
+    </div>
+    <div class="pr-stat-card">
+      <span class="pr-stat-label">Ultimo PR registrato</span>
+      <span class="pr-stat-val">${fmtKg(latestPr.weight)}</span>
+      <span class="pr-stat-meta">${filterEx === 'ALL' ? latestPr.exercise + ' · ' : ''}${fmtDateIT(latestPr.date)} · ${latestPr.type === 'real' ? 'PR Reale' : 'Stima'}</span>
+    </div>
+  `;
+
+  $('prHistoryList').innerHTML = filtered.map(item => `
+    <div class="pr-item" data-id="${item.id}">
+      <div class="pr-item-left">
+        <div class="pr-item-top">
+          <span class="pr-item-ex">${item.exercise}</span>
+          <span class="pr-item-kg">${fmtKg(item.weight)}</span>
+          <span class="pr-type-badge ${item.type}">${item.type === 'real' ? 'PR Reale' : 'Stima'}</span>
+        </div>
+        <div class="pr-item-date">Data: ${fmtDateIT(item.date)}${item.note ? ' · ' + item.note : ''}</div>
+      </div>
+      <div class="pr-item-actions">
+        <button type="button" class="pr-use-btn" data-id="${item.id}">Usa %</button>
+        <button type="button" class="pr-edit-btn" data-id="${item.id}">Modifica</button>
+        <button type="button" class="pr-del-btn" data-id="${item.id}" style="color:#fca5a5">Elimina</button>
+      </div>
+    </div>
+  `).join('');
+
+  $('prHistoryList').querySelectorAll('.pr-use-btn').forEach(btn => {
+    btn.onclick = () => {
+      const item = perfState.prs.find(p => p.id === btn.dataset.id);
+      if(!item) return;
+      if(PERF_EXERCISES.includes(item.exercise)){
+        $('exSelectPct').value = item.exercise;
+        $('customExWrapPct').style.display = 'none';
+      }else{
+        $('exSelectPct').value = 'Altro';
+        $('customExWrapPct').style.display = 'block';
+        $('customExInputPct').value = item.exercise;
+      }
+      $('inputMaxPct').value = item.weight;
+      switchPerfSubMode('calcpct');
+      $('screen1rm').scrollIntoView({ behavior: 'smooth' });
+    };
+  });
+
+  $('prHistoryList').querySelectorAll('.pr-edit-btn').forEach(btn => {
+    btn.onclick = () => {
+      const item = perfState.prs.find(p => p.id === btn.dataset.id);
+      if(!item) return;
+      const inPreset = PERF_EXERCISES.includes(item.exercise) && item.exercise !== 'Altro';
+      openPrModal({
+        id: item.id,
+        exerciseSelect: inPreset ? item.exercise : 'Altro',
+        customExercise: inPreset ? '' : item.exercise,
+        weight: item.weight,
+        date: item.date,
+        type: item.type,
+        note: item.note || ''
+      });
+    };
+  });
+
+  $('prHistoryList').querySelectorAll('.pr-del-btn').forEach(btn => {
+    btn.onclick = () => {
+      const id = btn.dataset.id;
+      perfState.prs = perfState.prs.filter(p => p.id !== id);
+      savePrsToStorage();
+      renderMyPrSection();
+      updateSavedPrQuickChips();
+    };
+  });
+}
+
+$('prFilterExercise').onchange = renderMyPrSection;
+
+/* Modale Aggiungi / Modifica PR */
+function openPrModal(data){
+  perfState.editingPrId = data.id || null;
+  $('prModalTitle').textContent = data.id ? 'Modifica PR' : 'Salva in My PR';
+  $('prModalExercise').value = data.exerciseSelect || 'Back Squat';
+  $('prModalCustomExWrap').style.display = $('prModalExercise').value === 'Altro' ? 'block' : 'none';
+  $('prModalCustomEx').value = data.customExercise || '';
+  $('prModalWeight').value = data.weight || '';
+  $('prModalDate').value = data.date || todayISO();
+  $('prModalNote').value = data.note || '';
+  setPrModalType(data.type || 'real');
+  $('prModal').classList.add('open');
+}
+function closePrModal(){
+  $('prModal').classList.remove('open');
+}
+function setPrModalType(type){
+  perfState.prModalType = type;
+  $('prModalTypeTabs').querySelectorAll('button').forEach(b => {
+    b.classList.toggle('active', b.dataset.prtype === type);
+  });
+}
+
+$('prModalTypeTabs').querySelectorAll('button').forEach(btn => {
+  btn.onclick = () => setPrModalType(btn.dataset.prtype);
+});
+$('openAddPrModalBtn').onclick = () => {
+  openPrModal({
+    id: null,
+    exerciseSelect: $('exSelect1rm').value,
+    customExercise: $('customExInput1rm').value.trim(),
+    weight: '',
+    date: todayISO(),
+    type: 'real',
+    note: ''
+  });
+};
+$('closePrModal').onclick = closePrModal;
+$('cancelPrModalBtn').onclick = closePrModal;
+$('prModal').onclick = e => { if(e.target === $('prModal')) closePrModal(); };
+
+$('confirmSavePrBtn').onclick = () => {
+  const weight = roundToHalf(Number($('prModalWeight').value));
+  if(!Number.isFinite(weight) || weight <= 0){
+    $('prModalWeight').focus();
+    return;
+  }
+  const exName = getExerciseLabel('prModalExercise', 'prModalCustomEx');
+  const dateVal = $('prModalDate').value || todayISO();
+  const noteVal = $('prModalNote').value.trim();
+
+  if(perfState.editingPrId){
+    const idx = perfState.prs.findIndex(p => p.id === perfState.editingPrId);
+    if(idx !== -1){
+      perfState.prs[idx] = {
+        ...perfState.prs[idx],
+        exercise: exName,
+        weight,
+        date: dateVal,
+        type: perfState.prModalType,
+        note: noteVal
+      };
+    }
+  }else{
+    perfState.prs.push({
+      id: 'pr_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+      exercise: exName,
+      weight,
+      date: dateVal,
+      type: perfState.prModalType,
+      note: noteVal,
+      createdAt: Date.now()
+    });
+  }
+
+  savePrsToStorage();
+  closePrModal();
+  renderMyPrSection();
+  updateSavedPrQuickChips();
+};
+
+/* =========================================================
+   FUNZIONALITÀ 2 — BARBELL LOAD CALCULATOR (ALGORITMO ESATTO)
+   ========================================================= */
+function transferToBarbellCalculator(weightKg, contextLabel){
+  perfState.barbellContext = contextLabel || '';
+  $('targetLoadInput').value = weightKg;
+  if(perfState.barbellContext){
+    $('barbellContextText').textContent = `Contesto: ${perfState.barbellContext}`;
+    $('barbellContextBanner').classList.add('visible');
+  }else{
+    $('barbellContextBanner').classList.remove('visible');
+  }
+  switchPerfScreen('barbell');
+}
+
+$('clearBarbellContextBtn').onclick = () => {
+  perfState.barbellContext = '';
+  $('barbellContextBanner').classList.remove('visible');
+};
+
+function getCurrentBarbellWeight(){
+  if(perfState.selectedBarbell === 'custom'){
+    const w = Number($('customBarbellInput').value);
+    return Number.isFinite(w) && w >= 0 ? w : 0;
+  }
+  return Number(perfState.selectedBarbell);
+}
+
+$('barbellSelectGrid').querySelectorAll('.barbell-btn').forEach(btn => {
+  btn.onclick = () => {
+    $('barbellSelectGrid').querySelectorAll('.barbell-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    const val = btn.dataset.bb;
+    perfState.selectedBarbell = val === 'custom' ? 'custom' : Number(val);
+    $('customBarbellWrap').style.display = val === 'custom' ? 'block' : 'none';
+    updateBarbellCalculator();
+  };
+});
+
+$('targetLoadInput').addEventListener('input', updateBarbellCalculator);
+$('customBarbellInput').addEventListener('input', updateBarbellCalculator);
+
+/*
+ * Algoritmo di ottimizzazione dischi per lato (Bounded DP):
+ * 1. Rispetta rigorosamente l'inventario del box (maxPerSide = floor(qty / 2)).
+ * 2. Distribuzione perfettamente simmetrica.
+ * 3. Priorità al minor numero totale di dischi.
+ * 4. A parità di numero di dischi, preferisce i dischi più pesanti.
+ * 5. Calcola anche i carichi raggiungibili inferiore e superiore più vicini.
+ */
+function solveBarbellPlates(targetTotalKg, barbellKg, plateInventory){
+  const SCALE = 100; // lavoriamo in centesimi di kg per evitare errori floating point
+  const barCents = Math.round(barbellKg * SCALE);
+  const targetCents = Math.round(targetTotalKg * SCALE);
+
+  // Ordina tagli decrescenti
+  const denoms = [...plateInventory]
+    .map(p => ({
+      weight: p.weight,
+      cents: Math.round(p.weight * SCALE),
+      maxSide: Math.floor(Math.max(0, p.qty) / 2)
+    }))
+    .filter(d => d.cents > 0 && d.maxSide > 0)
+    .sort((a, b) => b.cents - a.cents);
+
+  const maxSideCents = denoms.reduce((acc, d) => acc + d.cents * d.maxSide, 0);
+
+  // dp[w] = { count: number, counts: number[] }
+  const dp = new Array(maxSideCents + 1).fill(null);
+  dp[0] = { count: 0, counts: new Array(denoms.length).fill(0) };
+
+  function isBetter(cand, curr){
+    if(!curr) return true;
+    if(cand.count !== curr.count) return cand.count < curr.count;
+    // Parità di dischi: preferisci i dischi più pesanti (indice più basso = peso maggiore)
+    for(let i = 0; i < cand.counts.length; i++){
+      if(cand.counts[i] !== curr.counts[i]) return cand.counts[i] > curr.counts[i];
+    }
+    return false;
+  }
+
+  for(let i = 0; i < denoms.length; i++){
+    const d = denoms[i];
+    // Iteriamo dall'alto verso il basso per rispettare il limite bounded d.maxSide
+    for(let w = maxSideCents; w >= 0; w--){
+      if(!dp[w]) continue;
+      for(let k = 1; k <= d.maxSide; k++){
+        const nw = w + k * d.cents;
+        if(nw > maxSideCents) break;
+        const nextCounts = dp[w].counts.slice();
+        nextCounts[i] += k;
+        const cand = { count: dp[w].count + k, counts: nextCounts };
+        if(isBetter(cand, dp[nw])){
+          dp[nw] = cand;
+        }
+      }
+    }
+  }
+
+  // Costruisci lista ordinata di tutti i carichi totali raggiungibili
+  const reachableTotals = [];
+  for(let w = 0; w <= maxSideCents; w++){
+    if(dp[w]){
+      reachableTotals.push({
+        sideCents: w,
+        totalCents: barCents + 2 * w,
+        sol: dp[w]
+      });
+    }
+  }
+
+  // Cerca match esatto
+  const exact = reachableTotals.find(r => r.totalCents === targetCents);
+
+  function formatPlatesList(sol){
+    const list = [];
+    for(let i = 0; i < denoms.length; i++){
+      if(sol.counts[i] > 0){
+        list.push({ weight: denoms[i].weight, countPerSide: sol.counts[i] });
+      }
+    }
+    return list;
+  }
+
+  if(exact){
+    return {
+      exact: true,
+      barbellWeight: barbellKg,
+      sideWeight: exact.sideCents / SCALE,
+      totalWeight: exact.totalCents / SCALE,
+      platesPerSide: formatPlatesList(exact.sol),
+      lowerOption: null,
+      higherOption: null,
+      reason: ''
+    };
+  }
+
+  // Non raggiungibile esattamente: trova il carico inferiore e superiore più vicini
+  let lower = null;
+  let higher = null;
+  for(const r of reachableTotals){
+    if(r.totalCents < targetCents){
+      lower = r;
+    }else if(r.totalCents > targetCents && !higher){
+      higher = r;
+      break;
+    }
+  }
+
+  let reason = '';
+  const maxTotalKg = (barCents + 2 * maxSideCents) / SCALE;
+  if(targetCents < barCents){
+    reason = `Il peso target (${fmtKg(targetTotalKg)}) è inferiore al peso del bilanciere (${fmtKg(barbellKg)}).`;
+  }else if(targetCents > barCents + 2 * maxSideCents){
+    reason = `Il peso target (${fmtKg(targetTotalKg)}) supera il carico massimo disponibile nel box (${fmtKg(maxTotalKg)}).`;
+  }else{
+    reason = `Il carico di ${fmtKg(targetTotalKg)} non è composibile in modo simmetrico con i dischi presenti nell'inventario.`;
+  }
+
+  // Se non c'è match esatto ma c'è un carico inferiore (es. bilanciere scarico se target < bilanciere, oppure closest lower),
+  // mostriamo comunque sul bilanciere il carico più vicino disponibile (preferendo lower se esiste, altrimenti higher)
+  const fallback = lower || higher;
+  return {
+    exact: false,
+    barbellWeight: barbellKg,
+    sideWeight: fallback ? fallback.sideCents / SCALE : 0,
+    totalWeight: fallback ? fallback.totalCents / SCALE : barbellKg,
+    platesPerSide: fallback ? formatPlatesList(fallback.sol) : [],
+    lowerOption: lower ? { totalWeight: lower.totalCents / SCALE, sideWeight: lower.sideCents / SCALE } : null,
+    higherOption: higher ? { totalWeight: higher.totalCents / SCALE, sideWeight: higher.sideCents / SCALE } : null,
+    reason
+  };
+}
+
+function getPlateVisualStyle(weight){
+  if(weight >= 25) return { bg:'#e3232b', fg:'#ffffff', h:124, w:22 };
+  if(weight >= 20) return { bg:'#1d63dc', fg:'#ffffff', h:124, w:20 };
+  if(weight >= 15) return { bg:'#eab308', fg:'#111827', h:112, w:18 };
+  if(weight >= 10) return { bg:'#16a34a', fg:'#ffffff', h:98, w:17 };
+  if(weight >= 5)  return { bg:'#f3f4f6', fg:'#111827', h:82, w:15 };
+  if(weight >= 2.5)return { bg:'#b91c1c', fg:'#ffffff', h:68, w:14 };
+  if(weight >= 1.25)return{ bg:'#9ca3af', fg:'#111827', h:56, w:13 };
+  if(weight >= 0.5)return { bg:'#4b5563', fg:'#ffffff', h:46, w:12 };
+  return { bg:'#7c3aed', fg:'#ffffff', h:62, w:14 };
+}
+
+function renderBarbellVisual(barbellKg, platesPerSide){
+  // Espandi i dischi per lato dal più pesante (interno) al più leggero (esterno)
+  const expanded = [];
+  platesPerSide.forEach(p => {
+    for(let i = 0; i < p.countPerSide; i++){
+      expanded.push(p.weight);
+    }
+  });
+
+  const platesHtml = expanded.map(w => {
+    const st = getPlateVisualStyle(w);
+    return `<div class="bb-plate" style="background:${st.bg};color:${st.fg};height:${st.h}px;width:${st.w}px" title="${fmtKg(w)}">${w}</div>`;
+  }).join('');
+
+  const lockHtml = expanded.length ? '<div class="bb-lock-collar"></div>' : '';
+
+  $('barbellStage').innerHTML = `
+    <div class="bb-sleeve-end"></div>
+    <div class="bb-sleeve"></div>
+    ${lockHtml}
+    <div class="bb-plates-side left">${platesHtml}</div>
+    <div class="bb-collar-stop"></div>
+    <div class="bb-shaft"><span class="bb-shaft-label">${fmtKg(barbellKg)}</span></div>
+    <div class="bb-collar-stop"></div>
+    <div class="bb-plates-side right">${platesHtml}</div>
+    ${lockHtml}
+    <div class="bb-sleeve"></div>
+    <div class="bb-sleeve-end"></div>
+  `;
+
+  if(!platesPerSide.length){
+    $('platesBreakdown').innerHTML = '<span class="plate-chip">Nessun disco caricato (solo bilanciere)</span>';
+  }else{
+    $('platesBreakdown').innerHTML = platesPerSide.map(p => {
+      const st = getPlateVisualStyle(p.weight);
+      return `<span class="plate-chip"><span class="plate-dot" style="background:${st.bg}"></span>${p.countPerSide} × ${fmtKg(p.weight)} / lato</span>`;
+    }).join('');
+  }
+}
+
+function updateBarbellCalculator(){
+  const targetRaw = $('targetLoadInput').value.trim();
+  const targetVal = Number(targetRaw);
+  const alertEl = $('barbellStatusAlert');
+
+  if(perfState.selectedBarbell === 'custom'){
+    const customBbRaw = $('customBarbellInput').value.trim();
+    const customBbVal = Number(customBbRaw);
+    if(customBbRaw === '' || !Number.isFinite(customBbVal) || customBbVal < 0){
+      $('barbellAlertMsg').textContent = 'Inserisci un peso valido per il bilanciere personalizzato (≥ 0 kg).';
+      $('nearestLoadButtons').innerHTML = '';
+      alertEl.classList.add('visible');
+      $('kpiTotalWeight').textContent = '—';
+      $('kpiSideWeight').textContent = '—';
+      $('kpiBarbellWeight').textContent = '—';
+      renderBarbellVisual(0, []);
+      return;
+    }
+  }
+
+  const barbellKg = getCurrentBarbellWeight();
+
+  if(targetRaw === '' || !Number.isFinite(targetVal) || targetVal < 0){
+    $('barbellAlertMsg').textContent = 'Inserisci un peso target valido (maggiore o uguale a 0 kg).';
+    $('nearestLoadButtons').innerHTML = '';
+    alertEl.classList.add('visible');
+    $('kpiTotalWeight').textContent = '—';
+    $('kpiSideWeight').textContent = '—';
+    $('kpiBarbellWeight').textContent = fmtKg(barbellKg);
+    renderBarbellVisual(barbellKg, []);
+    return;
+  }
+
+  const res = solveBarbellPlates(targetVal, barbellKg, perfState.plates);
+
+  $('kpiTotalWeight').textContent = fmtKg(res.totalWeight);
+  $('kpiSideWeight').textContent = fmtKg(res.sideWeight);
+  $('kpiBarbellWeight').textContent = fmtKg(res.barbellWeight);
+
+  if(res.exact){
+    alertEl.classList.remove('visible');
+  }else{
+    $('barbellAlertMsg').textContent = `⚠️ ${res.reason}`;
+    let btns = '';
+    if(res.lowerOption){
+      btns += `<button type="button" data-apply-load="${res.lowerOption.totalWeight}">Carico inferiore: ${fmtKg(res.lowerOption.totalWeight)}</button>`;
+    }
+    if(res.higherOption){
+      btns += `<button type="button" data-apply-load="${res.higherOption.totalWeight}">Carico superiore: ${fmtKg(res.higherOption.totalWeight)}</button>`;
+    }
+    $('nearestLoadButtons').innerHTML = btns;
+    $('nearestLoadButtons').querySelectorAll('button').forEach(b => {
+      b.onclick = () => {
+        $('targetLoadInput').value = b.dataset.applyLoad;
+        updateBarbellCalculator();
+      };
+    });
+    alertEl.classList.add('visible');
+  }
+
+  renderBarbellVisual(res.barbellWeight, res.platesPerSide);
+}
+
+/* Inventario Dischi Modificabile */
+function renderPlateInventory(){
+  perfState.plates.sort((a, b) => b.weight - a.weight);
+  $('plateInventoryList').innerHTML = perfState.plates.map((p, idx) => {
+    const st = getPlateVisualStyle(p.weight);
+    const maxPerSide = Math.floor(p.qty / 2);
+    return `
+      <div class="inv-row">
+        <div class="inv-plate-info">
+          <span class="plate-dot" style="background:${st.bg};width:14px;height:14px"></span>
+          <div>
+            <div class="inv-plate-kg">${fmtKg(p.weight)}</div>
+            <div class="inv-side-hint">Max ${maxPerSide} per lato</div>
+          </div>
+        </div>
+        <div class="inv-stepper">
+          <button type="button" class="inv-dec" data-idx="${idx}" aria-label="Riduci">−</button>
+          <input type="number" class="inv-qty-input" data-idx="${idx}" min="0" step="1" value="${p.qty}" aria-label="Quantità dischi ${fmtKg(p.weight)}">
+          <button type="button" class="inv-inc" data-idx="${idx}" aria-label="Aumenta">+</button>
+          ${p.custom ? `<button type="button" class="inv-del" data-idx="${idx}" title="Rimuovi taglio" style="color:#fca5a5;margin-left:2px">✕</button>` : ''}
+        </div>
+      </div>
+    `;
+  }).join('');
+
+  $('plateInventoryList').querySelectorAll('.inv-dec').forEach(btn => {
+    btn.onclick = () => {
+      const i = Number(btn.dataset.idx);
+      perfState.plates[i].qty = Math.max(0, perfState.plates[i].qty - 2);
+      savePlatesToStorage();
+      renderPlateInventory();
+      updateBarbellCalculator();
+    };
+  });
+  $('plateInventoryList').querySelectorAll('.inv-inc').forEach(btn => {
+    btn.onclick = () => {
+      const i = Number(btn.dataset.idx);
+      perfState.plates[i].qty += 2;
+      savePlatesToStorage();
+      renderPlateInventory();
+      updateBarbellCalculator();
+    };
+  });
+  $('plateInventoryList').querySelectorAll('.inv-qty-input').forEach(inp => {
+    inp.onchange = () => {
+      const i = Number(inp.dataset.idx);
+      const val = Math.max(0, Math.floor(Number(inp.value) || 0));
+      perfState.plates[i].qty = val;
+      savePlatesToStorage();
+      renderPlateInventory();
+      updateBarbellCalculator();
+    };
+  });
+  $('plateInventoryList').querySelectorAll('.inv-del').forEach(btn => {
+    btn.onclick = () => {
+      const i = Number(btn.dataset.idx);
+      perfState.plates.splice(i, 1);
+      savePlatesToStorage();
+      renderPlateInventory();
+      updateBarbellCalculator();
+    };
+  });
+}
+
+$('addCustomPlateBtn').onclick = () => {
+  const w = Number($('newPlateWeightInput').value);
+  if(!Number.isFinite(w) || w <= 0 || w > 100){
+    $('newPlateWeightInput').focus();
+    return;
+  }
+  const roundedW = Math.round(w * 100) / 100;
+  const existing = perfState.plates.find(p => Math.abs(p.weight - roundedW) < 0.001);
+  if(existing){
+    existing.qty += 2;
+  }else{
+    perfState.plates.push({ weight: roundedW, qty: 2, custom: true });
+  }
+  $('newPlateWeightInput').value = '';
+  savePlatesToStorage();
+  renderPlateInventory();
+  updateBarbellCalculator();
+};
+
+$('resetInventoryBtn').onclick = () => {
+  perfState.plates = DEFAULT_PLATE_INVENTORY.map(p => ({ ...p }));
+  savePlatesToStorage();
+  renderPlateInventory();
+  updateBarbellCalculator();
+};
+
+/* Init PERFORMANCE */
+loadPerfStorage();
+populateExerciseSelects();
+buildRepsQuickChips();
+buildQuickPctChips();
+renderPlateInventory();
+update1RMCalculator();
+updateSavedPrQuickChips();
+updatePercentageCalculator();
+renderMyPrSection();
+updateBarbellCalculator();
 
 /* Init */
 renderFields();

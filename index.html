@@ -1642,6 +1642,7 @@ select.perf-select:focus, input[type="text"].perf-input:focus, input[type="date"
           <button type="button" data-d="5">5s</button>
           <button type="button" data-d="10">10s</button>
         </div>
+        <button type="button" id="testBeepBtn" style="padding:8px 14px;font-size:13px;border-radius:999px;background:#222630;border-color:#444a57">🔊 Test beep</button>
       </div>
       <p class="hint">Scorciatoie da PC nella pagina timer: <strong>Spazio</strong> Avvia/Pausa · <strong>R</strong> Reset · <strong>F</strong> Schermo intero · <strong>Esc</strong> Impostazioni.</p>
     </section>
@@ -2302,6 +2303,9 @@ let selectedWod = null;
 let wodFilterCat = 'all';
 let soundEnabled = true;
 let audioCtx = null;
+let masterCompressor = null;
+let masterOutGain = null;
+let keepAliveNode = null;
 let wakeLock = null;
 
 let state = {
@@ -2321,7 +2325,8 @@ let state = {
   round: 1,
   phase: 'READY',
   delayRemaining: 0,
-  lastBeep: 0,
+  lastBeep: 4,
+  lastPhaseBeep: 4,
   lastTick: 0,
   raf: null
 };
@@ -2337,32 +2342,133 @@ function fmtCeil(sec){
   return `${String(Math.floor(sec/60)).padStart(2,'0')}:${String(sec%60).padStart(2,'0')}`;
 }
 
-/* ===== AUDIO UNICO COMPATIBILE MOBILE ===== */
+/* ===== AUDIO POTENTE, SQUILLANTE E PRIMARIO SOPRA LA MUSICA ===== */
+function setAudioSessionPrimary(){
+  try{
+    if(navigator.audioSession){
+      // 'transient' abbassa (ducking) la musica di sottofondo durante il beep e ignora il tasto silenzioso su iOS
+      navigator.audioSession.type = 'transient';
+    }
+  }catch(e){
+    try{
+      if(navigator.audioSession) navigator.audioSession.type = 'playback';
+    }catch(e2){}
+  }
+}
+
+function initAudioBus(){
+  if(!audioCtx) return;
+  if(!masterCompressor){
+    masterCompressor = audioCtx.createDynamicsCompressor();
+    masterCompressor.threshold.setValueAtTime(-10, audioCtx.currentTime);
+    masterCompressor.knee.setValueAtTime(4, audioCtx.currentTime);
+    masterCompressor.ratio.setValueAtTime(16, audioCtx.currentTime);
+    masterCompressor.attack.setValueAtTime(0.001, audioCtx.currentTime);
+    masterCompressor.release.setValueAtTime(0.06, audioCtx.currentTime);
+
+    masterOutGain = audioCtx.createGain();
+    masterOutGain.gain.setValueAtTime(1.45, audioCtx.currentTime);
+
+    masterCompressor.connect(masterOutGain);
+    masterOutGain.connect(audioCtx.destination);
+  }
+  if(!keepAliveNode){
+    try{
+      const buf = audioCtx.createBuffer(1, audioCtx.sampleRate, audioCtx.sampleRate);
+      const src = audioCtx.createBufferSource();
+      src.buffer = buf;
+      src.loop = true;
+      const silentGain = audioCtx.createGain();
+      silentGain.gain.setValueAtTime(0, audioCtx.currentTime);
+      src.connect(silentGain);
+      silentGain.connect(audioCtx.destination);
+      src.start();
+      keepAliveNode = src;
+    }catch(e){}
+  }
+}
+
 function unlockAudio(){
   try{
+    setAudioSessionPrimary();
     if(!audioCtx){
       const Ctx = window.AudioContext || window.webkitAudioContext;
-      if(Ctx) audioCtx = new Ctx();
+      if(Ctx) audioCtx = new Ctx({ latencyHint: 'interactive' });
     }
-    if(audioCtx && audioCtx.state === 'suspended') audioCtx.resume();
+    if(audioCtx){
+      initAudioBus();
+      if(audioCtx.state === 'suspended') audioCtx.resume();
+    }
   }catch(e){}
 }
-function beep(freq = 850, dur = 150){
+
+function playPiercingTone(freq = 1500, dur = 180, delayOffset = 0, waveMain = 'square', waveHarm = 'triangle', peakGain = 0.95){
   if(!soundEnabled) return;
   try{
     unlockAudio();
     if(!audioCtx) return;
-    const o = audioCtx.createOscillator();
-    const g = audioCtx.createGain();
-    o.type = 'sine';
-    o.frequency.value = freq;
-    o.connect(g);
-    g.connect(audioCtx.destination);
-    g.gain.setValueAtTime(0.14, audioCtx.currentTime);
-    g.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + dur / 1000);
-    o.start();
-    o.stop(audioCtx.currentTime + dur / 1000);
+    const dest = masterCompressor || audioCtx.destination;
+    const t0 = audioCtx.currentTime + delayOffset;
+    const tEnd = t0 + dur / 1000;
+
+    // Oscillatore principale (timbro squillante stile cronometro da box)
+    const osc1 = audioCtx.createOscillator();
+    const g1 = audioCtx.createGain();
+    osc1.type = waveMain;
+    osc1.frequency.setValueAtTime(freq, t0);
+    g1.gain.setValueAtTime(0.001, t0);
+    g1.gain.linearRampToValueAtTime(peakGain, t0 + 0.006);
+    g1.gain.setValueAtTime(peakGain * 0.92, Math.max(t0 + 0.01, tEnd - 0.025));
+    g1.gain.exponentialRampToValueAtTime(0.001, tEnd);
+    osc1.connect(g1);
+    g1.connect(dest);
+    osc1.start(t0);
+    osc1.stop(tEnd + 0.01);
+
+    // Armonica alta (ottava superiore) per bucare musica e rumore ambientale
+    const osc2 = audioCtx.createOscillator();
+    const g2 = audioCtx.createGain();
+    osc2.type = waveHarm;
+    osc2.frequency.setValueAtTime(Math.min(freq * 2, 4400), t0);
+    const harmGain = peakGain * 0.58;
+    g2.gain.setValueAtTime(0.001, t0);
+    g2.gain.linearRampToValueAtTime(harmGain, t0 + 0.006);
+    g2.gain.setValueAtTime(harmGain * 0.9, Math.max(t0 + 0.01, tEnd - 0.025));
+    g2.gain.exponentialRampToValueAtTime(0.001, tEnd);
+    osc2.connect(g2);
+    g2.connect(dest);
+    osc2.start(t0);
+    osc2.stop(tEnd + 0.01);
   }catch(e){}
+}
+
+// Beep generico ad alto volume
+function beep(freq = 1500, dur = 180){
+  playPiercingTone(freq, dur, 0, 'square', 'triangle', 0.95);
+}
+
+// Beep squillante per 3 - 2 - 1 (sia pre-start che ultimi 3 secondi di ogni timer/round)
+function beepCountdown(sec){
+  const f = sec === 1 ? 1620 : 1480;
+  playPiercingTone(f, 175, 0, 'square', 'triangle', 0.98);
+}
+
+// Segnale squillante di VIA / Inizio lavoro / Cambio minuto EMOM
+function beepGo(){
+  playPiercingTone(2050, 420, 0, 'square', 'sawtooth', 1.0);
+}
+
+// Segnale distinto e potente di RECUPERO (Rest)
+function beepRest(){
+  playPiercingTone(1250, 150, 0, 'square', 'triangle', 0.95);
+  playPiercingTone(980, 210, 0.16, 'square', 'triangle', 0.95);
+}
+
+// Segnale finale di fine WOD (impossibile da perdere anche con musica alta)
+function beepFinish(){
+  playPiercingTone(1750, 150, 0, 'square', 'triangle', 1.0);
+  playPiercingTone(1750, 150, 0.19, 'square', 'triangle', 1.0);
+  playPiercingTone(2150, 560, 0.38, 'square', 'sawtooth', 1.0);
 }
 
 /* ===== WAKE LOCK ===== */
@@ -2621,7 +2727,8 @@ function configure(){
   state.phase = 'READY';
   state.running = false;
   state.paused = false;
-  state.lastBeep = 0;
+  state.lastBeep = 4;
+  state.lastPhaseBeep = 4;
   state.delayRemaining = 0;
 
   const v = id => Number($(id)?.value || 0);
@@ -2748,7 +2855,17 @@ function finish(){
   display();
   $('start').disabled = true;
   $('pause').disabled = true;
-  beep(500, 650);
+  beepFinish();
+}
+
+function checkLastThreeSecondsBeep(remSec){
+  if(remSec > 0 && remSec <= 3){
+    const secLeft = Math.ceil(remSec);
+    if(secLeft >= 1 && secLeft <= 3 && secLeft < state.lastPhaseBeep){
+      state.lastPhaseBeep = secLeft;
+      beepCountdown(secLeft);
+    }
+  }
 }
 
 function step(){
@@ -2758,43 +2875,55 @@ function step(){
   state.lastTick = now;
   state.elapsed += dt;
   const m = state.mode;
+  let phaseRem = Infinity;
 
   if(m === 'stopwatch'){
     state.remaining = state.elapsed;
   }else if(m === 'amrap'){
     state.remaining = state.total - state.elapsed;
     if(state.remaining <= 0){ finish(); return; }
+    phaseRem = state.remaining;
   }else if(m === 'emom'){
     state.remaining = state.total - state.elapsed;
     if(state.remaining <= 0){ finish(); return; }
     const blockIdx = Math.floor(state.elapsed / state.every);
     if(blockIdx > state.round - 1){
       state.round = blockIdx + 1;
-      beep(920, 180);
+      state.lastPhaseBeep = 4;
+      beepGo();
     }
+    const blockStart = blockIdx * state.every;
+    const blockDur = Math.min(state.every, state.total - blockStart);
+    phaseRem = blockDur - (state.elapsed - blockStart);
   }else if(m === 'fortime'){
     state.remaining = state.cap ? state.cap - state.elapsed : 0;
     if(state.cap > 0 && state.elapsed >= state.cap){ finish(); return; }
+    if(state.cap > 0) phaseRem = state.remaining;
   }else if(m === 'countdown'){
     state.remaining -= dt;
     if(state.remaining <= 0){ finish(); return; }
+    phaseRem = state.remaining;
   }else if(m === 'tabata' || m === 'interval'){
     state.remaining -= dt;
     if(state.remaining <= 0){
       if(state.phase === 'WORK' && state.rest > 0){
         state.phase = 'REST';
         state.remaining = state.rest;
-        beep(600, 220);
+        state.lastPhaseBeep = 4;
+        beepRest();
       }else{
         if(state.phase === 'REST' || state.rest === 0) state.round++;
         if(state.round > state.totalRounds){ finish(); return; }
         state.phase = 'WORK';
         state.remaining = state.work;
-        beep(980, 220);
+        state.lastPhaseBeep = 4;
+        beepGo();
       }
     }
+    phaseRem = state.remaining;
   }
 
+  checkLastThreeSecondsBeep(phaseRem);
   display();
   state.raf = requestAnimationFrame(step);
 }
@@ -2831,6 +2960,7 @@ function start(){
     if(delay > 0){
       state.phase = 'STARTING';
       state.delayRemaining = delay;
+      state.lastBeep = 4;
       state.running = true;
       state.lastTick = Date.now();
       $('start').disabled = true;
@@ -2847,10 +2977,11 @@ function startWorkout(){
   state.phase = (state.mode === 'interval' || state.mode === 'tabata') ? 'WORK' : 'RUNNING';
   state.running = true;
   state.paused = false;
+  state.lastPhaseBeep = 4;
   state.lastTick = Date.now();
   $('start').disabled = true;
   $('pause').disabled = false;
-  beep(1250, 260);
+  beepGo();
   display();
   state.raf = requestAnimationFrame(step);
 }
@@ -2873,14 +3004,14 @@ function delayTick(){
   const progress = Math.min(1, Math.max(0, 1 - state.delayRemaining / initialDelay));
   ring.style.strokeDashoffset = ringCirc * (1 - progress);
 
-  if(shown <= 3 && shown >= 1 && shown !== state.lastBeep){
+  if(shown <= 3 && shown >= 1 && shown < state.lastBeep){
     state.lastBeep = shown;
-    beep(700 + shown * 100, 130);
+    beepCountdown(shown);
   }
   if(state.delayRemaining <= 0){
     ring.style.strokeDashoffset = 0;
     state.running = false;
-    state.lastBeep = 0;
+    state.lastBeep = 4;
     startWorkout();
     return;
   }
@@ -2984,11 +3115,21 @@ $('start').onclick = start;
 $('pause').onclick = pause;
 $('resetMain').onclick = reset;
 
+if($('testBeepBtn')){
+  $('testBeepBtn').onclick = () => {
+    soundEnabled = true;
+    $('soundBtn').textContent = 'AUDIO ON';
+    $('soundBtn').classList.remove('muted');
+    beepCountdown(3);
+    setTimeout(() => beepGo(), 240);
+  };
+}
+
 $('soundBtn').onclick = () => {
   soundEnabled = !soundEnabled;
   $('soundBtn').textContent = soundEnabled ? 'AUDIO ON' : 'AUDIO OFF';
   $('soundBtn').classList.toggle('muted', !soundEnabled);
-  if(soundEnabled) beep(880, 90);
+  if(soundEnabled) beepCountdown(1);
 };
 
 async function toggleFullscreen(){
